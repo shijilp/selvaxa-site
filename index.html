@@ -1,19 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0e0d11">
   <title>Selvaxa · Booking and live queue for salons, spas, gyms and clinics</title>
-  <meta name="description" content="Selvaxa gives salons, barbershops, spas, gyms, wellness centres and clinics their own booking page and live queue. Customers book from their phone; you run the day from one dashboard.">
+  <meta name="description" content="Selvaxa gives salons, barbershops, spas, gyms, wellness centres and clinics their own booking page and live queue, in English and Arabic. Customers book from their phone; you run the day from one dashboard.">
   <meta property="og:title" content="Selvaxa · Booking and live queue for personal-care businesses">
   <meta property="og:description" content="Online booking, a live token queue and an owner dashboard, in English and Arabic.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Pick the language before the page draws: ?lang= link, then the visitor's last choice, then their browser language.
+    (function () {
+      var lang = 'en';
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var saved = localStorage.getItem('selvaxa.lang');
+        if (q === 'ar' || q === 'en') lang = q;
+        else if (saved === 'ar' || saved === 'en') lang = saved;
+        else if (/^ar\b/i.test(navigator.language || '')) lang = 'ar';
+      } catch (e) {}
+      if (lang === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    })();
+  </script>
 </head>
 <body>
   <!-- The Selvaxa mark: four petals that form an X -->
@@ -37,17 +51,20 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav-row">
-      <a href="#top" class="brand" aria-label="Selvaxa home">
+      <a href="#top" class="brand" aria-label="Selvaxa">
         <span class="logo"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
         <span class="wordmark">Selva<span class="grad">x</span>a</span>
       </a>
       <nav class="links" aria-label="Sections">
-        <a href="#industries">Who it's for</a>
-        <a href="#how">How it works</a>
-        <a href="#advantages">Advantages</a>
-        <a href="#contact">Contact</a>
+        <a href="#industries" data-ar="لمن هو">Who it's for</a>
+        <a href="#how" data-ar="كيف يعمل">How it works</a>
+        <a href="#advantages" data-ar="المزايا">Advantages</a>
+        <a href="#contact" data-ar="تواصل معنا">Contact</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="mailto:info@finbotcloud.com?subject=Selvaxa%20enquiry">Get in touch</a>
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language"><span lang="ar">عربي</span></button>
+        <a class="btn btn-primary btn-sm" href="mailto:info@finbotcloud.com?subject=Selvaxa%20enquiry" data-ar="راسلنا">Get in touch</a>
+      </div>
     </div>
   </header>
 
@@ -55,21 +72,21 @@
     <!-- ============ HERO ============ -->
     <section class="hero wrap">
       <div class="hero-copy reveal">
-        <span class="kicker"><i class="dot"></i> Booking &amp; live queue for personal-care businesses</span>
-        <h1>No more crowded waiting rooms. <span class="grad">Just on-time customers.</span></h1>
-        <p class="lead">Selvaxa gives your salon, spa, gym or clinic its own booking page. Customers pick a time from their phone,
+        <span class="kicker"><i class="dot"></i> <span data-ar="الحجز والطابور المباشر لمنشآت العناية الشخصية">Booking &amp; live queue for personal-care businesses</span></span>
+        <h1 data-ar='وداعًا لصالات الانتظار المزدحمة. <span class="grad">عملاء يصلون في موعدهم.</span>'>No more crowded waiting rooms. <span class="grad">Just on-time customers.</span></h1>
+        <p class="lead" data-ar="يمنح <bdi>Selvaxa</bdi> صالونك أو المنتجع الصحي أو النادي الرياضي أو العيادة صفحة حجز خاصة. يختار العملاء الوقت من هواتفهم، ويحصلون على رقم دور، ويتابعون الطابور مباشرة. وأنت تدير يومك كله من لوحة تحكم واحدة بسيطة.">Selvaxa gives your salon, spa, gym or clinic its own booking page. Customers pick a time from their phone,
           get a token, and watch the live queue. You run the whole day from one simple dashboard.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="mailto:info@finbotcloud.com?subject=Selvaxa%20demo%20request">
-            Book a free demo
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <a class="btn btn-primary" href="mailto:info@finbotcloud.com?subject=Selvaxa%20demo%20request" data-demo>
+            <span data-ar="احجز عرضًا تجريبيًا مجانيًا">Book a free demo</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="https://demo.selvaxa.com" target="_blank" rel="noopener">See a sample website</a>
+          <a class="btn btn-ghost" href="https://demo.selvaxa.com" target="_blank" rel="noopener" data-ar="شاهد موقعًا نموذجيًا">See a sample website</a>
         </div>
         <ul class="hero-ticks">
-          <li>English &amp; Arabic</li>
-          <li>Works on any phone</li>
-          <li>No app to install</li>
+          <li data-ar="العربية والإنجليزية">English &amp; Arabic</li>
+          <li data-ar="يعمل على أي هاتف">Works on any phone</li>
+          <li data-ar="بدون تطبيق للتنزيل">No app to install</li>
         </ul>
       </div>
 
@@ -80,16 +97,16 @@
           <div class="screen">
             <div class="s-head">
               <span class="s-logo"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
-              <div><b>Your Business</b><small>Open · 10:00 – 22:00</small></div>
+              <div><b data-ar="منشأتك">Your Business</b><small data-ar="مفتوح · 10:00 – 22:00">Open · 10:00 – 22:00</small></div>
             </div>
             <div class="s-card s-serving">
-              <div class="s-row"><span class="s-eyebrow">Now serving</span><span class="s-live"><i></i>Live</span></div>
+              <div class="s-row"><span class="s-eyebrow" data-ar="يُخدم الآن">Now serving</span><span class="s-live"><i></i><span data-ar="مباشر">Live</span></span></div>
               <div class="s-token">A-12</div>
-              <div class="s-stats"><div><b>3</b><span>being served</span></div><div><b>4</b><span>waiting</span></div></div>
+              <div class="s-stats"><div><b>3</b><span data-ar="قيد الخدمة">being served</span></div><div><b>4</b><span data-ar="في الانتظار">waiting</span></div></div>
             </div>
             <div class="s-card">
-              <div class="s-eyebrow">Book your slot</div>
-              <div class="s-days"><span class="on">Today</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+              <div class="s-eyebrow" data-ar="احجز موعدك">Book your slot</div>
+              <div class="s-days"><span class="on" data-ar="اليوم">Today</span><span data-ar="الثلاثاء">Tue</span><span data-ar="الأربعاء">Wed</span><span data-ar="الخميس">Thu</span></div>
               <div class="s-slots">
                 <span class="free">4:00</span><span class="few">4:30</span><span class="full">5:00</span>
                 <span class="free pick">5:30</span><span class="free">6:00</span><span class="few">6:30</span>
@@ -97,52 +114,52 @@
             </div>
           </div>
         </div>
-        <div class="float f1"><span class="f-ic">🔔</span><div><b>You're next!</b><small>Token A-14 · 5 min</small></div></div>
-        <div class="float f2"><span class="f-ic ok">✓</span><div><b>Booked · 5:30 PM</b><small>Haircut + beard</small></div></div>
+        <div class="float f1"><span class="f-ic">🔔</span><div><b data-ar="دورك التالي!">You're next!</b><small data-ar="الدور <bdi>A-14</bdi> · 5 دقائق">Token A-14 · 5 min</small></div></div>
+        <div class="float f2"><span class="f-ic ok">✓</span><div><b data-ar="تم الحجز · 5:30 م">Booked · 5:30 PM</b><small data-ar="قص شعر + لحية">Haircut + beard</small></div></div>
       </div>
     </section>
 
     <!-- ============ INDUSTRIES ============ -->
     <section class="section wrap" id="industries">
       <div class="sec-head reveal">
-        <span class="eyebrow">Who it's for</span>
-        <h2>Built for any business that serves people <span class="grad">by appointment or by queue</span></h2>
-        <p>If your customers wait for a chair, a room, a trainer or a therapist, Selvaxa fits. Services, durations, prices,
+        <span class="eyebrow" data-ar="لمن هو">Who it's for</span>
+        <h2 data-ar='مصمم لكل منشأة تخدم الناس <span class="grad">بالمواعيد أو بالدور</span>'>Built for any business that serves people <span class="grad">by appointment or by queue</span></h2>
+        <p data-ar="إذا كان عملاؤك ينتظرون كرسيًا أو غرفة أو مدربًا أو معالجًا، فإن <bdi>Selvaxa</bdi> يناسبك. الخدمات ومدتها وأسعارها والموظفون وأماكن الخدمة تُضبط كلها بالطريقة التي يعمل بها نشاطك.">If your customers wait for a chair, a room, a trainer or a therapist, Selvaxa fits. Services, durations, prices,
           staff and stations are all set up the way your business works.</p>
       </div>
       <div class="ind-grid">
-        <article class="ind reveal"><span class="ind-ic">✂️</span><h3>Hair salons</h3><p>Cuts, colour and styling booked by service length, with the right stylist free.</p></article>
-        <article class="ind reveal"><span class="ind-ic">💈</span><h3>Barbershops</h3><p>Turn the Friday rush into a tidy queue. Walk-ins and bookings in one line.</p></article>
-        <article class="ind reveal"><span class="ind-ic">💄</span><h3>Beauty parlours &amp; bridal</h3><p>Makeup, threading, facials and bridal packages with several services per visit.</p></article>
-        <article class="ind reveal"><span class="ind-ic">💅</span><h3>Nail &amp; lash studios</h3><p>Overlapping services let one artist look after two clients while polish or tint sets.</p></article>
-        <article class="ind reveal"><span class="ind-ic">🧖</span><h3>Spas &amp; massage centres</h3><p>Rooms and therapists scheduled together, so no double-booked treatment rooms.</p></article>
-        <article class="ind reveal"><span class="ind-ic">🏋️</span><h3>Gyms &amp; personal trainers</h3><p>PT sessions, assessments and classes booked into each trainer's free time.</p></article>
-        <article class="ind reveal"><span class="ind-ic">🧘</span><h3>Wellness &amp; yoga centres</h3><p>Private sessions, physiotherapy and holistic treatments, all on one calendar.</p></article>
-        <article class="ind reveal"><span class="ind-ic">✨</span><h3>Skin &amp; aesthetic clinics</h3><p>Consultations and treatments with a live queue that keeps the waiting area calm.</p></article>
+        <article class="ind reveal"><span class="ind-ic">✂️</span><h3 data-ar="صالونات الشعر">Hair salons</h3><p data-ar="القص والصبغ والتصفيف تُحجز حسب مدة كل خدمة، مع المصفف المتاح.">Cuts, colour and styling booked by service length, with the right stylist free.</p></article>
+        <article class="ind reveal"><span class="ind-ic">💈</span><h3 data-ar="محلات الحلاقة">Barbershops</h3><p data-ar="حوّل زحمة يوم الجمعة إلى طابور منظم. الحضور المباشر والحجوزات في طابور واحد.">Turn the Friday rush into a tidy queue. Walk-ins and bookings in one line.</p></article>
+        <article class="ind reveal"><span class="ind-ic">💄</span><h3 data-ar="مراكز التجميل والعرائس">Beauty parlours &amp; bridal</h3><p data-ar="المكياج والخيط والعناية بالبشرة وباقات العرائس، مع عدة خدمات في الزيارة الواحدة.">Makeup, threading, facials and bridal packages with several services per visit.</p></article>
+        <article class="ind reveal"><span class="ind-ic">💅</span><h3 data-ar="استوديوهات الأظافر والرموش">Nail &amp; lash studios</h3><p data-ar="الخدمات المتداخلة تتيح لخبيرة واحدة خدمة عميلتين أثناء جفاف الطلاء أو الصبغة.">Overlapping services let one artist look after two clients while polish or tint sets.</p></article>
+        <article class="ind reveal"><span class="ind-ic">🧖</span><h3 data-ar="المنتجعات الصحية ومراكز المساج">Spas &amp; massage centres</h3><p data-ar="الغرف والمعالجون يُجدولون معًا، فلا تُحجز غرفة العلاج مرتين.">Rooms and therapists scheduled together, so no double-booked treatment rooms.</p></article>
+        <article class="ind reveal"><span class="ind-ic">🏋️</span><h3 data-ar="الأندية الرياضية والمدربون الشخصيون">Gyms &amp; personal trainers</h3><p data-ar="جلسات التدريب الشخصي والتقييمات والحصص تُحجز في أوقات فراغ كل مدرب.">PT sessions, assessments and classes booked into each trainer's free time.</p></article>
+        <article class="ind reveal"><span class="ind-ic">🧘</span><h3 data-ar="مراكز العافية واليوغا">Wellness &amp; yoga centres</h3><p data-ar="الجلسات الخاصة والعلاج الطبيعي والعلاجات الشاملة، كلها في تقويم واحد.">Private sessions, physiotherapy and holistic treatments, all on one calendar.</p></article>
+        <article class="ind reveal"><span class="ind-ic">✨</span><h3 data-ar="عيادات البشرة والتجميل">Skin &amp; aesthetic clinics</h3><p data-ar="الاستشارات والعلاجات مع طابور مباشر يحافظ على هدوء صالة الانتظار.">Consultations and treatments with a live queue that keeps the waiting area calm.</p></article>
       </div>
     </section>
 
     <!-- ============ HOW IT WORKS ============ -->
     <section class="section wrap" id="how">
       <div class="sec-head reveal">
-        <span class="eyebrow">How it works</span>
-        <h2>Up and running <span class="grad">in a day</span></h2>
+        <span class="eyebrow" data-ar="كيف يعمل">How it works</span>
+        <h2 data-ar='جاهز للعمل <span class="grad">خلال يوم واحد</span>'>Up and running <span class="grad">in a day</span></h2>
       </div>
       <ol class="steps">
         <li class="step reveal">
           <span class="step-n">1</span>
-          <h3>We set up your page</h3>
-          <p>You get your own address, like <code>yourbusiness.book.selvaxa.com</code>, with your services, prices, opening hours, staff and colours.</p>
+          <h3 data-ar="نجهّز صفحتك">We set up your page</h3>
+          <p data-ar='تحصل على عنوانك الخاص، مثل <code dir="ltr">yourbusiness.book.selvaxa.com</code>، مع خدماتك وأسعارك وساعات العمل والموظفين والألوان.'>You get your own address, like <code dir="ltr">yourbusiness.book.selvaxa.com</code>, with your services, prices, opening hours, staff and colours.</p>
         </li>
         <li class="step reveal">
           <span class="step-n">2</span>
-          <h3>Customers book from their phone</h3>
-          <p>Share the link on Instagram, WhatsApp or Google Maps, or add a <b>Book now</b> button to your own website. Customers pick a time and get a token.</p>
+          <h3 data-ar="يحجز العملاء من هواتفهم">Customers book from their phone</h3>
+          <p data-ar="شارك الرابط على إنستغرام أو واتساب أو خرائط Google، أو أضف زر <b>احجز الآن</b> إلى موقعك. يختار العميل الوقت ويحصل على رقم دور.">Share the link on Instagram, WhatsApp or Google Maps, or add a <b>Book now</b> button to your own website. Customers pick a time and get a token.</p>
         </li>
         <li class="step reveal">
           <span class="step-n">3</span>
-          <h3>You run the day from one screen</h3>
-          <p>See today's load, start and finish customers, add walk-ins, and let the queue update itself on every customer's phone.</p>
+          <h3 data-ar="تدير يومك من شاشة واحدة">You run the day from one screen</h3>
+          <p data-ar="شاهد ضغط اليوم، وابدأ خدمة العملاء وأنهِها، وأضف الحضور المباشر، ودع الطابور يتحدّث تلقائيًا على هاتف كل عميل.">See today's load, start and finish customers, add walk-ins, and let the queue update itself on every customer's phone.</p>
         </li>
       </ol>
     </section>
@@ -150,14 +167,14 @@
     <!-- ============ ADVANTAGES ============ -->
     <section class="section wrap" id="advantages">
       <div class="sec-head reveal">
-        <span class="eyebrow">Advantages</span>
-        <h2>Why businesses <span class="grad">switch to Selvaxa</span></h2>
+        <span class="eyebrow" data-ar="المزايا">Advantages</span>
+        <h2 data-ar='لماذا تنتقل المنشآت <span class="grad">إلى Selvaxa</span>'>Why businesses <span class="grad">switch to Selvaxa</span></h2>
       </div>
       <div class="adv-grid">
         <article class="adv adv-wide reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Live queue, no crowding</h3>
-          <p>Every customer sees the token being served and how many are ahead, with delay estimates worked out from each service's length,
+          <h3 data-ar="طابور مباشر بلا ازدحام">Live queue, no crowding</h3>
+          <p data-ar="يرى كل عميل رقم الدور الحالي وعدد من أمامه، مع تقدير للتأخير يُحسب من مدة كل خدمة وأماكن الخدمة لديك ومن هو متاح. يصل العملاء عند حلول دورهم، لا قبله بساعة.">Every customer sees the token being served and how many are ahead, with delay estimates worked out from each service's length,
             your stations and who is free. They arrive when it's their turn, not an hour early.</p>
           <div class="queue-strip" aria-hidden="true">
             <span class="q done">A-09</span><span class="q done">A-10</span><span class="q done">A-11</span><span class="q now">A-12</span><span class="q">A-13</span><span class="q">A-14</span><span class="q">A-15</span>
@@ -165,38 +182,38 @@
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-          <h3>"You're next" alerts</h3>
-          <p>Customers can get a phone alert when their turn is close, so fewer people miss their slot.</p>
+          <h3 data-ar="تنبيه «دورك التالي»">"You're next" alerts</h3>
+          <p data-ar="يمكن للعملاء تلقي تنبيه على الهاتف عند اقتراب دورهم، فيقل عدد من يفوتهم موعدهم.">Customers can get a phone alert when their turn is close, so fewer people miss their slot.</p>
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
-          <h3>Walk-ins and bookings together</h3>
-          <p>Add a walk-in in two taps. They join the same queue as online bookings, fairly.</p>
+          <h3 data-ar="الحضور المباشر والحجوزات معًا">Walk-ins and bookings together</h3>
+          <p data-ar="أضف عميلًا حضوريًا بنقرتين، لينضم بعدل إلى نفس طابور الحجوزات الإلكترونية.">Add a walk-in in two taps. They join the same queue as online bookings, fairly.</p>
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-          <h3>No double bookings</h3>
-          <p>Slots close by themselves when your staff and stations are full, even when two people tap at once.</p>
+          <h3 data-ar="لا حجوزات مكررة">No double bookings</h3>
+          <p data-ar="تُغلق المواعيد تلقائيًا عند امتلاء الموظفين وأماكن الخدمة، حتى لو ضغط شخصان في اللحظة نفسها.">Slots close by themselves when your staff and stations are full, even when two people tap at once.</p>
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 8a7 7 0 0 1 14 0M4 15h7M4 19h5"/><path d="M14 13l4 8M22 13l-4 8M15.5 18h5"/></svg></div>
-          <h3>English &amp; Arabic</h3>
-          <p>Every page works in both, right to left for Arabic. Customers switch with one tap.</p>
+          <h3 data-ar="العربية والإنجليزية">English &amp; Arabic</h3>
+          <p data-ar="كل الصفحات تعمل باللغتين، ومن اليمين إلى اليسار للعربية. يبدّل العميل اللغة بنقرة واحدة.">Every page works in both, right to left for Arabic. Customers switch with one tap.</p>
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4M7 9l2.5 2.5L7 14M12 14h4"/></svg></div>
-          <h3>Fits your own website</h3>
-          <p>Paste one line of code for a <b>Book now</b> pop-up, or use your Selvaxa link anywhere you're found online.</p>
+          <h3 data-ar="يناسب موقعك الإلكتروني">Fits your own website</h3>
+          <p data-ar="الصق سطرًا واحدًا من الكود لإضافة نافذة <b>احجز الآن</b>، أو استخدم رابط <bdi>Selvaxa</bdi> في أي مكان يجدك فيه العملاء.">Paste one line of code for a <b>Book now</b> pop-up, or use your Selvaxa link anywhere you're found online.</p>
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></div>
-          <h3>Owner dashboard</h3>
-          <p>Today's load, staff, stations, services, prices and hours in one place. Staff run the day; only owners see settings and customer data.</p>
+          <h3 data-ar="لوحة تحكم المالك">Owner dashboard</h3>
+          <p data-ar="ضغط اليوم والموظفون وأماكن الخدمة والخدمات والأسعار وساعات العمل في مكان واحد. الموظفون يديرون اليوم، والمالك وحده يرى الإعدادات وبيانات العملاء.">Today's load, staff, stations, services, prices and hours in one place. Staff run the day; only owners see settings and customer data.</p>
         </article>
         <article class="adv reveal">
           <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-          <h3>Feels like an app</h3>
-          <p>Customers can add your booking page to their home screen. Nothing to download from a store.</p>
+          <h3 data-ar="كأنه تطبيق">Feels like an app</h3>
+          <p data-ar="يمكن للعملاء إضافة صفحة الحجز إلى الشاشة الرئيسية لهواتفهم، دون أي تنزيل من المتجر.">Customers can add your booking page to their home screen. Nothing to download from a store.</p>
         </article>
       </div>
     </section>
@@ -205,17 +222,17 @@
     <section class="section wrap">
       <div class="privacy reveal">
         <div class="privacy-copy">
-          <span class="eyebrow">Privacy built in</span>
-          <h2>Your customers' details <span class="grad">stay private</span></h2>
-          <p>The public queue shows token numbers, never names. Names and phone numbers are encrypted, each business can only ever
+          <span class="eyebrow" data-ar="الخصوصية أولًا">Privacy built in</span>
+          <h2 data-ar='بيانات عملائك <span class="grad">تبقى خاصة</span>'>Your customers' details <span class="grad">stay private</span></h2>
+          <p data-ar="يعرض الطابور العام أرقام الأدوار فقط، ولا يعرض الأسماء أبدًا. الأسماء وأرقام الهواتف مشفّرة، ولا ترى كل منشأة إلا عملاءها، ونموذج الحجز يطلب أقل قدر ممكن من البيانات. إشعارات الخصوصية وأدوات حقوق العملاء متوافقة مع نظام حماية البيانات الشخصية في المملكة العربية السعودية.">The public queue shows token numbers, never names. Names and phone numbers are encrypted, each business can only ever
             see its own customers, and the booking form asks for only what it needs. Privacy notices and customer-rights tools follow
             Saudi Arabia's Personal Data Protection Law (PDPL).</p>
         </div>
         <ul class="privacy-list">
-          <li><span>🔒</span>Names and phones encrypted</li>
-          <li><span>🎟️</span>Queue shows tokens only</li>
-          <li><span>🏢</span>Each business's data kept apart</li>
-          <li><span>📋</span>Export, correct or delete on request</li>
+          <li><span>🔒</span><b data-ar="الأسماء والهواتف مشفّرة">Names and phones encrypted</b></li>
+          <li><span>🎟️</span><b data-ar="الطابور يعرض أرقام الأدوار فقط">Queue shows tokens only</b></li>
+          <li><span>🏢</span><b data-ar="بيانات كل منشأة منفصلة">Each business's data kept apart</b></li>
+          <li><span>📋</span><b data-ar="التصدير أو التصحيح أو الحذف عند الطلب">Export, correct or delete on request</b></li>
         </ul>
       </div>
     </section>
@@ -224,34 +241,75 @@
     <section class="section wrap" id="contact">
       <div class="cta reveal">
         <span class="logo logo-lg"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
-        <h2>Ready to give your customers <span class="grad">a better wait?</span></h2>
-        <p>Tell us about your business and we'll show you Selvaxa set up for it, with your own services and hours.</p>
+        <h2 data-ar='جاهز لتمنح عملاءك <span class="grad">انتظارًا أفضل؟</span>'>Ready to give your customers <span class="grad">a better wait?</span></h2>
+        <p data-ar="أخبرنا عن نشاطك، وسنريك <bdi>Selvaxa</bdi> مُعدًّا له بخدماتك وساعات عملك.">Tell us about your business and we'll show you Selvaxa set up for it, with your own services and hours.</p>
         <a class="btn btn-primary btn-lg" href="mailto:info@finbotcloud.com?subject=Selvaxa%20enquiry">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-          info@finbotcloud.com
+          <span dir="ltr">info@finbotcloud.com</span>
         </a>
-        <p class="cta-note">For more information, a demo or pricing, email us any time.</p>
+        <p class="cta-note" data-ar="لمزيد من المعلومات أو لطلب عرض تجريبي أو معرفة الأسعار، راسلنا في أي وقت.">For more information, a demo or pricing, email us any time.</p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="Selvaxa">
         <span class="logo logo-sm"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
         <span class="wordmark small">Selva<span class="grad">x</span>a</span>
       </a>
-      <p>© <span id="year">2026</span> Selvaxa · <a href="mailto:info@finbotcloud.com">info@finbotcloud.com</a></p>
-      <a class="foot-link" href="https://book.selvaxa.com">Already a customer? Open your page →</a>
+      <p>© <span id="year">2026</span> <bdi>Selvaxa</bdi> · <a href="mailto:info@finbotcloud.com" dir="ltr">info@finbotcloud.com</a></p>
+      <a class="foot-link" href="https://book.selvaxa.com" data-ar="لديك حساب؟ افتح صفحتك ←">Already a customer? Open your page →</a>
     </div>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- English / Arabic ----------
+    const META = {
+      en: {
+        title: document.title,
+        desc: document.querySelector('meta[name=description]').content,
+        subject: 'Selvaxa enquiry', demo: 'Selvaxa demo request',
+        btn: '<span lang="ar">عربي</span>', btnLabel: 'التبديل إلى العربية',
+      },
+      ar: {
+        title: 'Selvaxa · الحجز والطابور المباشر للصالونات والمنتجعات والأندية والعيادات',
+        desc: 'يمنح Selvaxa الصالونات ومحلات الحلاقة والمنتجعات الصحية والأندية الرياضية ومراكز العافية والعيادات صفحة حجز خاصة وطابورًا مباشرًا، بالعربية والإنجليزية.',
+        subject: 'استفسار عن Selvaxa', demo: 'طلب عرض تجريبي لـ Selvaxa',
+        btn: '<span lang="en">EN</span>', btnLabel: 'Switch to English',
+      },
+    };
+    const nodes = [...document.querySelectorAll('[data-ar]')];
+    nodes.forEach((el) => { el.dataset.en = el.innerHTML; });
+
+    function setLang(lang, save) {
+      const m = META[lang];
+      const root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      nodes.forEach((el) => { el.innerHTML = lang === 'ar' ? el.dataset.ar : el.dataset.en; });
+      document.title = m.title;
+      document.querySelector('meta[name=description]').content = m.desc;
+      document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+        a.href = 'mailto:info@finbotcloud.com?subject=' + encodeURIComponent('demo' in a.dataset ? m.demo : m.subject);
+      });
+      const btn = document.getElementById('langBtn');
+      btn.innerHTML = m.btn;
+      btn.setAttribute('aria-label', m.btnLabel);
+      if (save) { try { localStorage.setItem('selvaxa.lang', lang); } catch (e) {} }
+    }
+    setLang(document.documentElement.lang === 'ar' ? 'ar' : 'en', false);
+    document.getElementById('langBtn').addEventListener('click', () => {
+      setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar', true);
+    });
+
     // Nav gets a backdrop once you scroll
     const nav = document.getElementById('nav');
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
     // Fade sections in as they come into view
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-reveal');

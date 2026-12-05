@@ -148,10 +148,10 @@ code { font: 500 .9em ui-monospace, SFMono-Regular, Consolas, monospace; color: 
 .section { padding: 70px 0; }
 .sec-head { max-width: 760px; margin: 0 auto 44px; text-align: center; display: grid; gap: 14px; }
 .eyebrow { color: var(--gold-soft); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.sec-head h2, .privacy h2, .cta h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; letter-spacing: -.03em; }
+.sec-head h2, .cta h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; letter-spacing: -.03em; }
 .sec-head p { color: var(--muted); font-size: 18px; }
 
-.card-base, .ind, .step, .adv, .privacy, .cta {
+.card-base, .ind, .step, .adv, .cta {
   background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); border: 1px solid var(--line); border-radius: var(--r);
 }
 
@@ -192,16 +192,6 @@ code { font: 500 .9em ui-monospace, SFMono-Regular, Consolas, monospace; color: 
 .q.now { background: var(--grad); color: #1b1208; border-color: transparent; transform: scale(1.08); box-shadow: 0 10px 22px -10px rgba(230, 168, 90, .9); }
 @media (max-width: 960px) { .adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .adv-grid { grid-template-columns: 1fr; } .adv-wide { grid-column: auto; } }
-
-/* privacy */
-.privacy { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 48px;
-  background: radial-gradient(600px 320px at 0 100%, rgba(61, 220, 151, .08), transparent 60%), linear-gradient(180deg, var(--card-top), var(--card-bottom)); }
-.privacy-copy { display: grid; gap: 14px; }
-.privacy-copy p { color: var(--muted); }
-.privacy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.privacy-list li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(0, 0, 0, .22); border: 1px solid var(--line); font-weight: 500; }
-.privacy-list span { font-size: 20px; }
-@media (max-width: 860px) { .privacy { grid-template-columns: 1fr; padding: 30px 22px; } }
 
 /* contact */
 .cta { text-align: center; padding: 64px 28px; display: grid; justify-items: center; gap: 18px; position: relative; overflow: hidden;

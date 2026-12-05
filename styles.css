@@ -257,3 +257,16 @@ html[dir="rtl"] .f2 { left: auto; right: -10px; }
   html[dir="rtl"] .f2 { right: max(0px, calc(50% - 230px)); }
 }
 @media (max-width: 520px) { html[dir="rtl"] .f1 { left: -4px; } html[dir="rtl"] .f2 { right: -4px; } }
+
+/* ---------- video tour ---------- */
+.video-card { max-width: 980px; margin: 0 auto; padding: 10px; border-radius: calc(var(--r) + 6px);
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); border: 1px solid var(--line-2);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(230, 168, 90, .06), 0 40px 120px -60px rgba(230, 168, 90, .45); }
+.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); background: #000; object-fit: cover; }
+.video-langs { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.video-langs button { height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer; color: var(--muted);
+  background: var(--glass); border: 1px solid var(--line); font: 600 14.5px Outfit, sans-serif; transition: color .2s, border-color .2s; }
+.video-langs button[lang="ar"] { font-family: Tajawal, Outfit, sans-serif; font-weight: 700; }
+.video-langs button:hover { color: var(--text); border-color: var(--line-2); }
+.video-langs button[aria-pressed="true"] { color: var(--text); border-color: var(--gold); background: var(--grad-soft); }
+@media (max-width: 520px) { .video-card { padding: 6px; } .video-card video { border-radius: 16px; } }

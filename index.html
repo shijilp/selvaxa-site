@@ -56,6 +56,7 @@
         <span class="wordmark">Selva<span class="grad">x</span>a</span>
       </a>
       <nav class="links" aria-label="Sections">
+        <a href="#watch" data-ar="شاهد الفيديو">Watch</a>
         <a href="#industries" data-ar="لمن هو">Who it's for</a>
         <a href="#how" data-ar="كيف يعمل">How it works</a>
         <a href="#advantages" data-ar="المزايا">Advantages</a>
@@ -116,6 +117,23 @@
         </div>
         <div class="float f1"><span class="f-ic">🔔</span><div><b data-ar="دورك التالي!">You're next!</b><small data-ar="الدور <bdi>A-14</bdi> · 5 دقائق">Token A-14 · 5 min</small></div></div>
         <div class="float f2"><span class="f-ic ok">✓</span><div><b data-ar="تم الحجز · 5:30 م">Booked · 5:30 PM</b><small data-ar="قص شعر + لحية">Haircut + beard</small></div></div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO TOUR ============ -->
+    <section class="section wrap" id="watch">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-ar="شاهده أثناء العمل">See it in action</span>
+        <h2 data-ar='تعرّف على <bdi>Selvaxa</bdi> <span class="grad">في أقل من دقيقتين</span>'>Selvaxa <span class="grad">in under two minutes</span></h2>
+      </div>
+      <div class="video-card reveal">
+        <video id="tour" controls playsinline preload="none" poster="media/poster-en.jpg" aria-label="Selvaxa video tour">
+          <source src="media/selvaxa-en.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-langs reveal" role="group" aria-label="Video language">
+        <button type="button" data-video="en" aria-pressed="true">English</button>
+        <button type="button" data-video="ar" lang="ar" aria-pressed="false">العربية</button>
       </div>
     </section>
 
@@ -281,6 +299,21 @@
         btn: '<span lang="en">EN</span>', btnLabel: 'Switch to English',
       },
     };
+    // ---------- Video tour: English or Arabic, following the page language ----------
+    const tour = document.getElementById('tour');
+    function setVideo(lang) {
+      const src = 'media/selvaxa-' + lang + '.mp4';
+      document.querySelectorAll('[data-video]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.video === lang)));
+      if (tour.dataset.lang === lang) return;
+      tour.dataset.lang = lang;
+      tour.pause();
+      tour.poster = 'media/poster-' + lang + '.jpg';
+      tour.querySelector('source').src = src;
+      tour.setAttribute('aria-label', lang === 'ar' ? 'جولة فيديو في Selvaxa' : 'Selvaxa video tour');
+      tour.load();
+    }
+    document.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => setVideo(b.dataset.video)));
+
     const nodes = [...document.querySelectorAll('[data-ar]')];
     nodes.forEach((el) => { el.dataset.en = el.innerHTML; });
 
@@ -299,6 +332,7 @@
       btn.innerHTML = m.btn;
       btn.setAttribute('aria-label', m.btnLabel);
       if (save) { try { localStorage.setItem('selvaxa.lang', lang); } catch (e) {} }
+      setVideo(lang);
     }
     setLang(document.documentElement.lang === 'ar' ? 'ar' : 'en', false);
     document.getElementById('langBtn').addEventListener('click', () => {

@@ -217,7 +217,7 @@ code { font: 500 .9em ui-monospace, SFMono-Regular, Consolas, monospace; color: 
 
 /* ---------- language switch ---------- */
 .nav-actions { display: flex; align-items: center; gap: 10px; }
-.lang-btn { height: 42px; min-width: 52px; padding: 0 14px; border-radius: 999px; cursor: pointer; color: var(--text);
+.lang-btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; min-width: 52px; padding: 0 14px; border-radius: 999px; cursor: pointer; color: var(--text);
   background: var(--glass); border: 1px solid var(--line-2); font: 700 15px Tajawal, Outfit, sans-serif; transition: border-color .2s; }
 .lang-btn:hover { border-color: var(--gold); }
 .lang-btn [lang="en"] { font-family: Outfit, sans-serif; font-weight: 600; }
@@ -260,3 +260,18 @@ html[dir="rtl"] .f2 { left: auto; right: -10px; }
 .video-langs button:hover { color: var(--text); border-color: var(--line-2); }
 .video-langs button[aria-pressed="true"] { color: var(--text); border-color: var(--gold); background: var(--grad-soft); }
 @media (max-width: 520px) { .video-card { padding: 6px; } .video-card video { border-radius: 16px; } }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+.faq-item { border-radius: 18px; background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); border: 1px solid var(--line); transition: border-color .2s; }
+.faq-item[open] { border-color: var(--line-2); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 20px 24px; font-size: 18px; font-weight: 600; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--line-2); color: var(--gold-soft); font-size: 20px; font-weight: 400; line-height: 1; transition: transform .25s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:hover::after { border-color: var(--gold); }
+.faq-item p { margin: 0; padding: 0 24px 22px; color: var(--muted); }
+html[lang="ar"] .faq-item p { line-height: 1.85; }
+@media (max-width: 520px) { .faq-item summary { padding: 17px 18px; font-size: 16.5px; } .faq-item p { padding: 0 18px 18px; } }

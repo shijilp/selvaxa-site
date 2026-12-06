@@ -1,324 +1,454 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e0d11">
-  <title>selvaxa · Booking and live queue for salons, spas, gyms and clinics</title>
-  <meta name="description" content="selvaxa gives salons, barbershops, spas, gyms, wellness centres and clinics their own booking page and live queue, in English and Arabic. Customers book from their phone; you run the day from one dashboard.">
-  <meta property="og:title" content="selvaxa · Booking and live queue for personal-care businesses">
-  <meta property="og:description" content="Online booking, a live token queue and an owner dashboard, in English and Arabic.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    // Pick the language before the page draws: ?lang= link, then the visitor's last choice, then their browser language.
+<!-- Built from page.html by build.py. Edit page.html, not this file. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d11">
+<title>selvaxa · Salon &amp; Beauty Parlour Booking App with Live Queue</title>
+<meta name="description" content="Online booking and a live queue for hair salons, barbershops and beauty parlours. Customers book from their phone and arrive when it's their turn. In English and Arabic.">
+<link rel="canonical" href="https://selvaxa.com/">
+<link rel="alternate" hreflang="en" href="https://selvaxa.com/">
+<link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://selvaxa.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="selvaxa">
+<meta property="og:url" content="https://selvaxa.com/">
+<meta property="og:title" content="selvaxa · Booking &amp; live queue for salons and beauty parlours">
+<meta property="og:description" content="Customers book from their phone, get a token and watch the live queue. You run the day from one dashboard. English &amp; Arabic.">
+<meta property="og:image" content="https://selvaxa.com/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="selvaxa: booking and live queues for salons and beauty parlours">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>
+    // English lives at / and Arabic at /ar/. On /, send visitors who chose Arabic before (or whose
+    // browser is Arabic, on a first visit) to /ar/. ?lang=ar or ?lang=en in a link picks the page.
     (function () {
-      var lang = 'en';
       try {
+        var onAr = /^\/ar(\/|$)/.test(location.pathname);
         var q = new URLSearchParams(location.search).get('lang');
         var saved = localStorage.getItem('selvaxa.lang');
-        if (q === 'ar' || q === 'en') lang = q;
-        else if (saved === 'ar' || saved === 'en') lang = saved;
-        else if (/^ar\b/i.test(navigator.language || '')) lang = 'ar';
+        var want = onAr ? 'ar' : 'en';
+        if (q === 'ar' || q === 'en') want = q;
+        else if (!onAr && (saved === 'ar' || (!saved && /^ar\b/i.test(navigator.language || '')))) want = 'ar';
+        if (want !== (onAr ? 'ar' : 'en')) location.replace((want === 'ar' ? '/ar/' : '/') + location.hash);
       } catch (e) {}
-      if (lang === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
     })();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://selvaxa.com/#org",
+      "name": "selvaxa",
+      "url": "https://selvaxa.com/",
+      "logo": "https://selvaxa.com/logo.png",
+      "email": "info@finbotcloud.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://selvaxa.com/#website",
+      "url": "https://selvaxa.com/",
+      "name": "selvaxa",
+      "inLanguage": [
+        "en",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://selvaxa.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://selvaxa.com/#page",
+      "url": "https://selvaxa.com/",
+      "name": "selvaxa · Salon & Beauty Parlour Booking App with Live Queue",
+      "description": "Online booking and a live queue for hair salons, barbershops and beauty parlours. Customers book from their phone and arrive when it's their turn. In English and Arabic.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://selvaxa.com/#website"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "selvaxa",
+      "url": "https://selvaxa.com/",
+      "description": "Online booking and a live queue for hair salons, barbershops and beauty parlours. Customers book from their phone and arrive when it's their turn. In English and Arabic.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser, Android, iOS",
+      "inLanguage": [
+        "en",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://selvaxa.com/#org"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Hair salons, barbershops, beauty parlours, spas and clinics"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://selvaxa.com/#faq",
+      "url": "https://selvaxa.com/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is selvaxa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "selvaxa is an online booking and live queue system for hair salons, barbershops and beauty parlours. Your business gets its own booking page, customers book a time from their phone and get a token, and you run the whole day from one dashboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it suitable for ladies' beauty parlours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A beauty parlour can list makeup, threading, facials, bridal packages and more, each with its own length and price. selvaxa books each service with a specialist who is free, and the live queue keeps the waiting area calm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can walk-in customers join the same queue as online bookings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Staff add a walk-in in two taps, and they join the same queue as online bookings, so everyone is served fairly and in order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do my customers need to download an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The booking page opens in the browser on any phone. Customers can add it to their home screen so it feels like an app, with nothing to install from a store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in Arabic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every page works in English and Arabic, right to left for Arabic, and customers switch language with one tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can customers book from Instagram, WhatsApp or Google Maps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Share your booking link in your Instagram bio, on WhatsApp or on your Google Maps listing, or add a Book now button to your own website with one line of code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email info@finbotcloud.com with your services, prices and opening hours. We set up your booking page, usually within a day, and show you how it works."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
-  <!-- The selvaxa mark: four petals that form an X -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f7dba8"/><stop offset=".5" stop-color="#e6a85a"/><stop offset="1" stop-color="#e2789c"/>
-      </linearGradient>
-      <symbol id="mark" viewBox="0 0 24 24">
-        <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7"/>
-          <path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(90 12 12)"/>
-          <path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(180 12 12)"/>
-          <path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(270 12 12)"/>
-        </g>
-      </symbol>
-    </defs>
-  </svg>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <header class="nav" id="nav">
-    <div class="wrap nav-row">
-      <a href="#top" class="brand" aria-label="selvaxa">
-        <span class="logo"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
-        <span class="wordmark">selva<span class="grad">x</span>a</span>
-      </a>
-      <nav class="links" aria-label="Sections">
-        <a href="#watch" data-ar="شاهد الفيديو">Watch</a>
-        <a href="#industries" data-ar="لمن هو">Who it's for</a>
-        <a href="#how" data-ar="كيف يعمل">How it works</a>
-        <a href="#advantages" data-ar="المزايا">Advantages</a>
-        <a href="#contact" data-ar="تواصل معنا">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language"><span lang="ar">عربي</span></button>
-        <a class="btn btn-primary btn-sm" href="mailto:info@finbotcloud.com?subject=selvaxa%20enquiry" data-ar="راسلنا">Get in touch</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero wrap">
-      <div class="hero-copy reveal">
-        <span class="kicker"><i class="dot"></i> <span data-ar="الحجز والطابور المباشر لمنشآت العناية الشخصية">Booking &amp; live queue for personal-care businesses</span></span>
-        <h1 data-ar='وداعًا لصالات الانتظار المزدحمة. <span class="grad">عملاء يصلون في موعدهم.</span>'>No more crowded waiting rooms. <span class="grad">Just on-time customers.</span></h1>
-        <p class="lead" data-ar="يمنح <bdi>selvaxa</bdi> صالونك أو المنتجع الصحي أو النادي الرياضي أو العيادة صفحة حجز خاصة. يختار العملاء الوقت من هواتفهم، ويحصلون على رقم دور، ويتابعون الطابور مباشرة. وأنت تدير يومك كله من لوحة تحكم واحدة بسيطة.">selvaxa gives your salon, spa, gym or clinic its own booking page. Customers pick a time from their phone,
+<!-- The selvaxa mark: four petals that form an X -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<lineargradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f7dba8"></stop><stop offset=".5" stop-color="#e6a85a"></stop><stop offset="1" stop-color="#e2789c"></stop>
+</lineargradient>
+<symbol id="mark" viewbox="0 0 24 24">
+<g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(90 12 12)"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(180 12 12)"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(270 12 12)"></path>
+</g>
+</symbol>
+</defs>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+<header class="nav" id="nav">
+<div class="wrap nav-row">
+<a href="#top" class="brand" aria-label="selvaxa">
+<span class="logo"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<span class="wordmark">selva<span class="grad">x</span>a</span>
+</a>
+<nav class="links" aria-label="Sections">
+<a href="#watch">Watch</a>
+<a href="#industries">Who it's for</a>
+<a href="#how">How it works</a>
+<a href="#advantages">Advantages</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<a class="lang-btn" id="langBtn" href="/ar/" hreflang="ar" aria-label="التبديل إلى العربية"><span lang="ar">عربي</span></a>
+<a class="btn btn-primary btn-sm" href="mailto:info@finbotcloud.com?subject=selvaxa%20enquiry">Get in touch</a>
+</div>
+</div>
+</header>
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+<div class="hero-copy reveal">
+<span class="kicker"><i class="dot"></i> <span>Booking &amp; live queue for salons and beauty parlours</span></span>
+<h1>No more crowded waiting rooms. <span class="grad">Just on-time customers.</span></h1>
+<p class="lead">selvaxa gives your hair salon, beauty parlour, barbershop or spa its own booking page. Customers pick a time from their phone,
           get a token, and watch the live queue. You run the whole day from one simple dashboard.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="mailto:info@finbotcloud.com?subject=selvaxa%20demo%20request" data-demo>
-            <span data-ar="احجز عرضًا تجريبيًا مجانيًا">Book a free demo</span>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="https://demo.selvaxa.com" target="_blank" rel="noopener" data-ar="شاهد موقعًا نموذجيًا">See a sample website</a>
-        </div>
-        <ul class="hero-ticks">
-          <li data-ar="العربية والإنجليزية">English &amp; Arabic</li>
-          <li data-ar="يعمل على أي هاتف">Works on any phone</li>
-          <li data-ar="بدون تطبيق للتنزيل">No app to install</li>
-        </ul>
-      </div>
-
-      <!-- Phone mock-up of the customer booking page -->
-      <div class="hero-visual reveal" aria-hidden="true">
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <div class="screen">
-            <div class="s-head">
-              <span class="s-logo"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
-              <div><b data-ar="منشأتك">Your Business</b><small data-ar="مفتوح · 10:00 – 22:00">Open · 10:00 – 22:00</small></div>
-            </div>
-            <div class="s-card s-serving">
-              <div class="s-row"><span class="s-eyebrow" data-ar="يُخدم الآن">Now serving</span><span class="s-live"><i></i><span data-ar="مباشر">Live</span></span></div>
-              <div class="s-token">A-12</div>
-              <div class="s-stats"><div><b>3</b><span data-ar="قيد الخدمة">being served</span></div><div><b>4</b><span data-ar="في الانتظار">waiting</span></div></div>
-            </div>
-            <div class="s-card">
-              <div class="s-eyebrow" data-ar="احجز موعدك">Book your slot</div>
-              <div class="s-days"><span class="on" data-ar="اليوم">Today</span><span data-ar="الثلاثاء">Tue</span><span data-ar="الأربعاء">Wed</span><span data-ar="الخميس">Thu</span></div>
-              <div class="s-slots">
-                <span class="free">4:00</span><span class="few">4:30</span><span class="full">5:00</span>
-                <span class="free pick">5:30</span><span class="free">6:00</span><span class="few">6:30</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="float f1"><span class="f-ic">🔔</span><div><b data-ar="دورك التالي!">You're next!</b><small data-ar="الدور <bdi>A-14</bdi> · 5 دقائق">Token A-14 · 5 min</small></div></div>
-        <div class="float f2"><span class="f-ic ok">✓</span><div><b data-ar="تم الحجز · 5:30 م">Booked · 5:30 PM</b><small data-ar="قص شعر + لحية">Haircut + beard</small></div></div>
-      </div>
-    </section>
-
-    <!-- ============ VIDEO TOUR ============ -->
-    <section class="section wrap" id="watch">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-ar="شاهده أثناء العمل">See it in action</span>
-        <h2 data-ar='تعرّف على <bdi>selvaxa</bdi> <span class="grad">في أقل من دقيقتين</span>'>selvaxa <span class="grad">in under two minutes</span></h2>
-      </div>
-      <div class="video-card reveal">
-        <video id="tour" controls playsinline preload="none" poster="media/poster-en.jpg" aria-label="selvaxa video tour">
-          <source src="media/selvaxa-en.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-langs reveal" role="group" aria-label="Video language">
-        <button type="button" data-video="en" aria-pressed="true">English</button>
-        <button type="button" data-video="ar" lang="ar" aria-pressed="false">العربية</button>
-      </div>
-    </section>
-
-    <!-- ============ INDUSTRIES ============ -->
-    <section class="section wrap" id="industries">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-ar="لمن هو">Who it's for</span>
-        <h2 data-ar='مصمم لكل منشأة تخدم الناس <span class="grad">بالمواعيد أو بالدور</span>'>Built for any business that serves people <span class="grad">by appointment or by queue</span></h2>
-        <p data-ar="إذا كان عملاؤك ينتظرون كرسيًا أو غرفة أو مدربًا أو معالجًا، فإن <bdi>selvaxa</bdi> يناسبك. الخدمات ومدتها وأسعارها والموظفون وأماكن الخدمة تُضبط كلها بالطريقة التي يعمل بها نشاطك.">If your customers wait for a chair, a room, a trainer or a therapist, selvaxa fits. Services, durations, prices,
+<div class="hero-cta">
+<a class="btn btn-primary" href="mailto:info@finbotcloud.com?subject=selvaxa%20demo%20request">
+<span>Book a free demo</span>
+<svg class="arrow" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="btn btn-ghost" href="https://demo.selvaxa.com" target="_blank" rel="noopener">See a sample website</a>
+</div>
+<ul class="hero-ticks">
+<li>English &amp; Arabic</li>
+<li>Works on any phone</li>
+<li>No app to install</li>
+</ul>
+</div>
+<!-- Phone mock-up of the customer booking page -->
+<div class="hero-visual reveal" aria-hidden="true">
+<div class="phone">
+<div class="phone-notch"></div>
+<div class="screen">
+<div class="s-head">
+<span class="s-logo"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<div><b>Your Business</b><small>Open · 10:00 – 22:00</small></div>
+</div>
+<div class="s-card s-serving">
+<div class="s-row"><span class="s-eyebrow">Now serving</span><span class="s-live"><i></i><span>Live</span></span></div>
+<div class="s-token">A-12</div>
+<div class="s-stats"><div><b>3</b><span>being served</span></div><div><b>4</b><span>waiting</span></div></div>
+</div>
+<div class="s-card">
+<div class="s-eyebrow">Book your slot</div>
+<div class="s-days"><span class="on">Today</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+<div class="s-slots">
+<span class="free">4:00</span><span class="few">4:30</span><span class="full">5:00</span>
+<span class="free pick">5:30</span><span class="free">6:00</span><span class="few">6:30</span>
+</div>
+</div>
+</div>
+</div>
+<div class="float f1"><span class="f-ic">🔔</span><div><b>You're next!</b><small>Token A-14 · 5 min</small></div></div>
+<div class="float f2"><span class="f-ic ok">✓</span><div><b>Booked · 5:30 PM</b><small>Haircut + beard</small></div></div>
+</div>
+</section>
+<!-- ============ VIDEO TOUR ============ -->
+<section class="section wrap" id="watch">
+<div class="sec-head reveal">
+<span class="eyebrow">See it in action</span>
+<h2>selvaxa <span class="grad">in under two minutes</span></h2>
+</div>
+<div class="video-card reveal">
+<video id="tour" controls="" playsinline="" preload="none" poster="/media/poster-en.jpg" aria-label="selvaxa video tour" data-lang="en">
+<source src="/media/selvaxa-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-langs reveal" role="group" aria-label="Video language">
+<button type="button" data-video="en" aria-pressed="true">English</button>
+<button type="button" data-video="ar" lang="ar" aria-pressed="false">العربية</button>
+</div>
+</section>
+<!-- ============ INDUSTRIES ============ -->
+<section class="section wrap" id="industries">
+<div class="sec-head reveal">
+<span class="eyebrow">Who it's for</span>
+<h2>Built for any business that serves people <span class="grad">by appointment or by queue</span></h2>
+<p>If your customers wait for a chair, a room, a trainer or a therapist, selvaxa fits. Services, durations, prices,
           staff and stations are all set up the way your business works.</p>
-      </div>
-      <div class="ind-grid">
-        <article class="ind reveal"><span class="ind-ic">✂️</span><h3 data-ar="صالونات الشعر">Hair salons</h3><p data-ar="القص والصبغ والتصفيف تُحجز حسب مدة كل خدمة، مع المصفف المتاح.">Cuts, colour and styling booked by service length, with the right stylist free.</p></article>
-        <article class="ind reveal"><span class="ind-ic">💈</span><h3 data-ar="محلات الحلاقة">Barbershops</h3><p data-ar="حوّل زحمة يوم الجمعة إلى طابور منظم. الحضور المباشر والحجوزات في طابور واحد.">Turn the Friday rush into a tidy queue. Walk-ins and bookings in one line.</p></article>
-        <article class="ind reveal"><span class="ind-ic">💄</span><h3 data-ar="مراكز التجميل والعرائس">Beauty parlours &amp; bridal</h3><p data-ar="المكياج والخيط والعناية بالبشرة وباقات العرائس، مع عدة خدمات في الزيارة الواحدة.">Makeup, threading, facials and bridal packages with several services per visit.</p></article>
-        <article class="ind reveal"><span class="ind-ic">💅</span><h3 data-ar="استوديوهات الأظافر والرموش">Nail &amp; lash studios</h3><p data-ar="الخدمات المتداخلة تتيح لخبيرة واحدة خدمة عميلتين أثناء جفاف الطلاء أو الصبغة.">Overlapping services let one artist look after two clients while polish or tint sets.</p></article>
-        <article class="ind reveal"><span class="ind-ic">🧖</span><h3 data-ar="المنتجعات الصحية ومراكز المساج">Spas &amp; massage centres</h3><p data-ar="الغرف والمعالجون يُجدولون معًا، فلا تُحجز غرفة العلاج مرتين.">Rooms and therapists scheduled together, so no double-booked treatment rooms.</p></article>
-        <article class="ind reveal"><span class="ind-ic">🏋️</span><h3 data-ar="الأندية الرياضية والمدربون الشخصيون">Gyms &amp; personal trainers</h3><p data-ar="جلسات التدريب الشخصي والتقييمات والحصص تُحجز في أوقات فراغ كل مدرب.">PT sessions, assessments and classes booked into each trainer's free time.</p></article>
-        <article class="ind reveal"><span class="ind-ic">🧘</span><h3 data-ar="مراكز العافية واليوغا">Wellness &amp; yoga centres</h3><p data-ar="الجلسات الخاصة والعلاج الطبيعي والعلاجات الشاملة، كلها في تقويم واحد.">Private sessions, physiotherapy and holistic treatments, all on one calendar.</p></article>
-        <article class="ind reveal"><span class="ind-ic">✨</span><h3 data-ar="عيادات البشرة والتجميل">Skin &amp; aesthetic clinics</h3><p data-ar="الاستشارات والعلاجات مع طابور مباشر يحافظ على هدوء صالة الانتظار.">Consultations and treatments with a live queue that keeps the waiting area calm.</p></article>
-      </div>
-    </section>
-
-    <!-- ============ HOW IT WORKS ============ -->
-    <section class="section wrap" id="how">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-ar="كيف يعمل">How it works</span>
-        <h2 data-ar='جاهز للعمل <span class="grad">خلال يوم واحد</span>'>Up and running <span class="grad">in a day</span></h2>
-      </div>
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step-n">1</span>
-          <h3 data-ar="نجهّز صفحتك">We set up your page</h3>
-          <p data-ar='تحصل على عنوانك الخاص، مثل <code dir="ltr">yourbusiness.book.selvaxa.com</code>، مع خدماتك وأسعارك وساعات العمل والموظفين والألوان.'>You get your own address, like <code dir="ltr">yourbusiness.book.selvaxa.com</code>, with your services, prices, opening hours, staff and colours.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-n">2</span>
-          <h3 data-ar="يحجز العملاء من هواتفهم">Customers book from their phone</h3>
-          <p data-ar="شارك الرابط على إنستغرام أو واتساب أو خرائط Google، أو أضف زر <b>احجز الآن</b> إلى موقعك. يختار العميل الوقت ويحصل على رقم دور.">Share the link on Instagram, WhatsApp or Google Maps, or add a <b>Book now</b> button to your own website. Customers pick a time and get a token.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-n">3</span>
-          <h3 data-ar="تدير يومك من شاشة واحدة">You run the day from one screen</h3>
-          <p data-ar="شاهد ضغط اليوم، وابدأ خدمة العملاء وأنهِها، وأضف الحضور المباشر، ودع الطابور يتحدّث تلقائيًا على هاتف كل عميل.">See today's load, start and finish customers, add walk-ins, and let the queue update itself on every customer's phone.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ============ ADVANTAGES ============ -->
-    <section class="section wrap" id="advantages">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-ar="المزايا">Advantages</span>
-        <h2 data-ar='لماذا تنتقل المنشآت <span class="grad">إلى selvaxa</span>'>Why businesses <span class="grad">switch to selvaxa</span></h2>
-      </div>
-      <div class="adv-grid">
-        <article class="adv adv-wide reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3 data-ar="طابور مباشر بلا ازدحام">Live queue, no crowding</h3>
-          <p data-ar="يرى كل عميل رقم الدور الحالي وعدد من أمامه، مع تقدير للتأخير يُحسب من مدة كل خدمة وأماكن الخدمة لديك ومن هو متاح. يصل العملاء عند حلول دورهم، لا قبله بساعة.">Every customer sees the token being served and how many are ahead, with delay estimates worked out from each service's length,
+</div>
+<div class="ind-grid">
+<article class="ind reveal"><span class="ind-ic">✂️</span><h3>Hair salons</h3><p>Cuts, colour and styling booked by service length, with the right stylist free.</p></article>
+<article class="ind reveal"><span class="ind-ic">💈</span><h3>Barbershops</h3><p>Turn the Friday rush into a tidy queue. Walk-ins and bookings in one line.</p></article>
+<article class="ind reveal"><span class="ind-ic">💄</span><h3>Beauty parlours &amp; bridal</h3><p>Makeup, threading, facials and bridal packages with several services per visit.</p></article>
+<article class="ind reveal"><span class="ind-ic">💅</span><h3>Nail &amp; lash studios</h3><p>Overlapping services let one artist look after two clients while polish or tint sets.</p></article>
+<article class="ind reveal"><span class="ind-ic">🧖</span><h3>Spas &amp; massage centres</h3><p>Rooms and therapists scheduled together, so no double-booked treatment rooms.</p></article>
+<article class="ind reveal"><span class="ind-ic">🏋️</span><h3>Gyms &amp; personal trainers</h3><p>PT sessions, assessments and classes booked into each trainer's free time.</p></article>
+<article class="ind reveal"><span class="ind-ic">🧘</span><h3>Wellness &amp; yoga centres</h3><p>Private sessions, physiotherapy and holistic treatments, all on one calendar.</p></article>
+<article class="ind reveal"><span class="ind-ic">✨</span><h3>Skin &amp; aesthetic clinics</h3><p>Consultations and treatments with a live queue that keeps the waiting area calm.</p></article>
+</div>
+</section>
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section wrap" id="how">
+<div class="sec-head reveal">
+<span class="eyebrow">How it works</span>
+<h2>Up and running <span class="grad">in a day</span></h2>
+</div>
+<ol class="steps">
+<li class="step reveal">
+<span class="step-n">1</span>
+<h3>We set up your page</h3>
+<p>You get your own address, like <code dir="ltr">yourbusiness.book.selvaxa.com</code>, with your services, prices, opening hours, staff and colours.</p>
+</li>
+<li class="step reveal">
+<span class="step-n">2</span>
+<h3>Customers book from their phone</h3>
+<p>Share the link on Instagram, WhatsApp or Google Maps, or add a <b>Book now</b> button to your own website. Customers pick a time and get a token.</p>
+</li>
+<li class="step reveal">
+<span class="step-n">3</span>
+<h3>You run the day from one screen</h3>
+<p>See today's load, start and finish customers, add walk-ins, and let the queue update itself on every customer's phone.</p>
+</li>
+</ol>
+</section>
+<!-- ============ ADVANTAGES ============ -->
+<section class="section wrap" id="advantages">
+<div class="sec-head reveal">
+<span class="eyebrow">Advantages</span>
+<h2>Why businesses <span class="grad">switch to selvaxa</span></h2>
+</div>
+<div class="adv-grid">
+<article class="adv adv-wide reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+<h3>Live queue, no crowding</h3>
+<p>Every customer sees the token being served and how many are ahead, with delay estimates worked out from each service's length,
             your stations and who is free. They arrive when it's their turn, not an hour early.</p>
-          <div class="queue-strip" aria-hidden="true">
-            <span class="q done">A-09</span><span class="q done">A-10</span><span class="q done">A-11</span><span class="q now">A-12</span><span class="q">A-13</span><span class="q">A-14</span><span class="q">A-15</span>
-          </div>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-          <h3 data-ar="تنبيه «دورك التالي»">"You're next" alerts</h3>
-          <p data-ar="يمكن للعملاء تلقي تنبيه على الهاتف عند اقتراب دورهم، فيقل عدد من يفوتهم موعدهم.">Customers can get a phone alert when their turn is close, so fewer people miss their slot.</p>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
-          <h3 data-ar="الحضور المباشر والحجوزات معًا">Walk-ins and bookings together</h3>
-          <p data-ar="أضف عميلًا حضوريًا بنقرتين، لينضم بعدل إلى نفس طابور الحجوزات الإلكترونية.">Add a walk-in in two taps. They join the same queue as online bookings, fairly.</p>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-          <h3 data-ar="لا حجوزات مكررة">No double bookings</h3>
-          <p data-ar="تُغلق المواعيد تلقائيًا عند امتلاء الموظفين وأماكن الخدمة، حتى لو ضغط شخصان في اللحظة نفسها.">Slots close by themselves when your staff and stations are full, even when two people tap at once.</p>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 8a7 7 0 0 1 14 0M4 15h7M4 19h5"/><path d="M14 13l4 8M22 13l-4 8M15.5 18h5"/></svg></div>
-          <h3 data-ar="العربية والإنجليزية">English &amp; Arabic</h3>
-          <p data-ar="كل الصفحات تعمل باللغتين، ومن اليمين إلى اليسار للعربية. يبدّل العميل اللغة بنقرة واحدة.">Every page works in both, right to left for Arabic. Customers switch with one tap.</p>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4M7 9l2.5 2.5L7 14M12 14h4"/></svg></div>
-          <h3 data-ar="يناسب موقعك الإلكتروني">Fits your own website</h3>
-          <p data-ar="الصق سطرًا واحدًا من الكود لإضافة نافذة <b>احجز الآن</b>، أو استخدم رابط <bdi>selvaxa</bdi> في أي مكان يجدك فيه العملاء.">Paste one line of code for a <b>Book now</b> pop-up, or use your selvaxa link anywhere you're found online.</p>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></div>
-          <h3 data-ar="لوحة تحكم المالك">Owner dashboard</h3>
-          <p data-ar="ضغط اليوم والموظفون وأماكن الخدمة والخدمات والأسعار وساعات العمل في مكان واحد. الموظفون يديرون اليوم، والمالك وحده يرى الإعدادات وبيانات العملاء.">Today's load, staff, stations, services, prices and hours in one place. Staff run the day; only owners see settings and customer data.</p>
-        </article>
-        <article class="adv reveal">
-          <div class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-          <h3 data-ar="كأنه تطبيق">Feels like an app</h3>
-          <p data-ar="يمكن للعملاء إضافة صفحة الحجز إلى الشاشة الرئيسية لهواتفهم، دون أي تنزيل من المتجر.">Customers can add your booking page to their home screen. Nothing to download from a store.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section wrap" id="contact">
-      <div class="cta reveal">
-        <span class="logo logo-lg"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
-        <h2 data-ar='جاهز لتمنح عملاءك <span class="grad">انتظارًا أفضل؟</span>'>Ready to give your customers <span class="grad">a better wait?</span></h2>
-        <p data-ar="أخبرنا عن نشاطك، وسنريك <bdi>selvaxa</bdi> مُعدًّا له بخدماتك وساعات عملك.">Tell us about your business and we'll show you selvaxa set up for it, with your own services and hours.</p>
-        <a class="btn btn-primary btn-lg" href="mailto:info@finbotcloud.com?subject=selvaxa%20enquiry">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-          <span dir="ltr">info@finbotcloud.com</span>
-        </a>
-        <p class="cta-note" data-ar="لمزيد من المعلومات أو لطلب عرض تجريبي أو معرفة الأسعار، راسلنا في أي وقت.">For more information, a demo or pricing, email us any time.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-row">
-      <a href="#top" class="brand" aria-label="selvaxa">
-        <span class="logo logo-sm"><svg><use href="#mark" stroke="url(#markGrad)"/></svg></span>
-        <span class="wordmark small">selva<span class="grad">x</span>a</span>
-      </a>
-      <p>© <span id="year">2026</span> <bdi>selvaxa</bdi> · <a href="mailto:info@finbotcloud.com" dir="ltr">info@finbotcloud.com</a></p>
-      <a class="foot-link" href="https://book.selvaxa.com" data-ar="لديك حساب؟ افتح صفحتك ←">Already a customer? Open your page →</a>
-    </div>
-  </footer>
-
-  <script>
+<div class="queue-strip" aria-hidden="true">
+<span class="q done">A-09</span><span class="q done">A-10</span><span class="q done">A-11</span><span class="q now">A-12</span><span class="q">A-13</span><span class="q">A-14</span><span class="q">A-15</span>
+</div>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></div>
+<h3>"You're next" alerts</h3>
+<p>Customers can get a phone alert when their turn is close, so fewer people miss their slot.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg></div>
+<h3>Walk-ins and bookings together</h3>
+<p>Add a walk-in in two taps. They join the same queue as online bookings, fairly.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></div>
+<h3>No double bookings</h3>
+<p>Slots close by themselves when your staff and stations are full, even when two people tap at once.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 8a7 7 0 0 1 14 0M4 15h7M4 19h5"></path><path d="M14 13l4 8M22 13l-4 8M15.5 18h5"></path></svg></div>
+<h3>English &amp; Arabic</h3>
+<p>Every page works in both, right to left for Arabic. Customers switch with one tap.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 22h8M12 18v4M7 9l2.5 2.5L7 14M12 14h4"></path></svg></div>
+<h3>Fits your own website</h3>
+<p>Paste one line of code for a <b>Book now</b> pop-up, or use your selvaxa link anywhere you're found online.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15v3M12 10v8M17 6v12"></path></svg></div>
+<h3>Owner dashboard</h3>
+<p>Today's load, staff, stations, services, prices and hours in one place. Staff run the day; only owners see settings and customer data.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M11 18h2"></path></svg></div>
+<h3>Feels like an app</h3>
+<p>Customers can add your booking page to their home screen. Nothing to download from a store.</p>
+</article>
+</div>
+</section>
+<!-- ============ FAQ ============ -->
+<section class="section wrap" id="faq">
+<div class="sec-head reveal">
+<span class="eyebrow">Questions</span>
+<h2>Asked by <span class="grad">salon &amp; beauty parlour owners</span></h2>
+</div>
+<div class="faq reveal">
+<details class="faq-item">
+<summary><span>What is selvaxa?</span></summary>
+<p>selvaxa is an online booking and live queue system for hair salons, barbershops and beauty parlours. Your business gets its own booking page, customers book a time from their phone and get a token, and you run the whole day from one dashboard.</p>
+</details>
+<details class="faq-item">
+<summary><span>Is it suitable for ladies' beauty parlours?</span></summary>
+<p>Yes. A beauty parlour can list makeup, threading, facials, bridal packages and more, each with its own length and price. selvaxa books each service with a specialist who is free, and the live queue keeps the waiting area calm.</p>
+</details>
+<details class="faq-item">
+<summary><span>Can walk-in customers join the same queue as online bookings?</span></summary>
+<p>Yes. Staff add a walk-in in two taps, and they join the same queue as online bookings, so everyone is served fairly and in order.</p>
+</details>
+<details class="faq-item">
+<summary><span>Do my customers need to download an app?</span></summary>
+<p>No. The booking page opens in the browser on any phone. Customers can add it to their home screen so it feels like an app, with nothing to install from a store.</p>
+</details>
+<details class="faq-item">
+<summary><span>Does it work in Arabic?</span></summary>
+<p>Yes. Every page works in English and Arabic, right to left for Arabic, and customers switch language with one tap.</p>
+</details>
+<details class="faq-item">
+<summary><span>Can customers book from Instagram, WhatsApp or Google Maps?</span></summary>
+<p>Yes. Share your booking link in your Instagram bio, on WhatsApp or on your Google Maps listing, or add a Book now button to your own website with one line of code.</p>
+</details>
+<details class="faq-item">
+<summary><span>How do I get started?</span></summary>
+<p>Email <span dir="ltr">info@finbotcloud.com</span> with your services, prices and opening hours. We set up your booking page, usually within a day, and show you how it works.</p>
+</details>
+</div>
+</section>
+<!-- ============ CONTACT ============ -->
+<section class="section wrap" id="contact">
+<div class="cta reveal">
+<span class="logo logo-lg"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<h2>Ready to give your customers <span class="grad">a better wait?</span></h2>
+<p>Tell us about your business and we'll show you selvaxa set up for it, with your own services and hours.</p>
+<a class="btn btn-primary btn-lg" href="mailto:info@finbotcloud.com?subject=selvaxa%20enquiry">
+<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>
+<span dir="ltr">info@finbotcloud.com</span>
+</a>
+<p class="cta-note">For more information, a demo or pricing, email us any time.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-row">
+<a href="#top" class="brand" aria-label="selvaxa">
+<span class="logo logo-sm"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<span class="wordmark small">selva<span class="grad">x</span>a</span>
+</a>
+<p>© <span id="year">2026</span> <bdi>selvaxa</bdi> · <a href="mailto:info@finbotcloud.com?subject=selvaxa%20enquiry" dir="ltr">info@finbotcloud.com</a></p>
+<a class="foot-link" href="https://book.selvaxa.com">Already a customer? Open your page →</a>
+</div>
+</footer>
+<script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // ---------- English / Arabic ----------
-    const META = {
-      en: {
-        title: document.title,
-        desc: document.querySelector('meta[name=description]').content,
-        subject: 'selvaxa enquiry', demo: 'selvaxa demo request',
-        btn: '<span lang="ar">عربي</span>', btnLabel: 'التبديل إلى العربية',
-      },
-      ar: {
-        title: 'selvaxa · الحجز والطابور المباشر للصالونات والمنتجعات والأندية والعيادات',
-        desc: 'يمنح selvaxa الصالونات ومحلات الحلاقة والمنتجعات الصحية والأندية الرياضية ومراكز العافية والعيادات صفحة حجز خاصة وطابورًا مباشرًا، بالعربية والإنجليزية.',
-        subject: 'استفسار عن selvaxa', demo: 'طلب عرض تجريبي لـ selvaxa',
-        btn: '<span lang="en">EN</span>', btnLabel: 'Switch to English',
-      },
-    };
-    // ---------- Video tour: English or Arabic, following the page language ----------
+    // ---------- Language link: remember the choice and keep the section ----------
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', () => {
+      try { localStorage.setItem('selvaxa.lang', document.documentElement.lang === 'ar' ? 'en' : 'ar'); } catch (e) {}
+      langBtn.href = langBtn.getAttribute('href').split('#')[0] + location.hash;
+    });
+
+    // ---------- Video tour: starts in the page language, buttons switch it ----------
     const tour = document.getElementById('tour');
     function setVideo(lang) {
-      const src = 'media/selvaxa-' + lang + '.mp4';
       document.querySelectorAll('[data-video]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.video === lang)));
       if (tour.dataset.lang === lang) return;
       tour.dataset.lang = lang;
       tour.pause();
-      tour.poster = 'media/poster-' + lang + '.jpg';
-      tour.querySelector('source').src = src;
-      tour.setAttribute('aria-label', lang === 'ar' ? 'جولة فيديو في selvaxa' : 'selvaxa video tour');
+      tour.poster = '/media/poster-' + lang + '.jpg';
+      tour.querySelector('source').src = '/media/selvaxa-' + lang + '.mp4';
       tour.load();
     }
     document.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => setVideo(b.dataset.video)));
-
-    const nodes = [...document.querySelectorAll('[data-ar]')];
-    nodes.forEach((el) => { el.dataset.en = el.innerHTML; });
-
-    function setLang(lang, save) {
-      const m = META[lang];
-      const root = document.documentElement;
-      root.lang = lang;
-      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      nodes.forEach((el) => { el.innerHTML = lang === 'ar' ? el.dataset.ar : el.dataset.en; });
-      document.title = m.title;
-      document.querySelector('meta[name=description]').content = m.desc;
-      document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
-        a.href = 'mailto:info@finbotcloud.com?subject=' + encodeURIComponent('demo' in a.dataset ? m.demo : m.subject);
-      });
-      const btn = document.getElementById('langBtn');
-      btn.innerHTML = m.btn;
-      btn.setAttribute('aria-label', m.btnLabel);
-      if (save) { try { localStorage.setItem('selvaxa.lang', lang); } catch (e) {} }
-      setVideo(lang);
-    }
-    setLang(document.documentElement.lang === 'ar' ? 'ar' : 'en', false);
-    document.getElementById('langBtn').addEventListener('click', () => {
-      setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar', true);
-    });
 
     // Nav gets a backdrop once you scroll
     const nav = document.getElementById('nav');

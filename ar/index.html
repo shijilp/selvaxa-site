@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<!-- Built from page.html by build.py. Edit page.html, not this file. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d11">
+<title>selvaxa · نظام حجز مواعيد للصالونات ومشاغل التجميل</title>
+<meta name="description" content="نظام حجز مواعيد إلكتروني وطابور مباشر لصالونات التجميل والمشاغل النسائية ومحلات الحلاقة. يحجز العملاء من الجوال ويصلون عند حلول دورهم. بالعربية والإنجليزية.">
+<link rel="canonical" href="https://selvaxa.com/ar/">
+<link rel="alternate" hreflang="en" href="https://selvaxa.com/">
+<link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://selvaxa.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="selvaxa">
+<meta property="og:url" content="https://selvaxa.com/ar/">
+<meta property="og:title" content="selvaxa · الحجز والطابور المباشر للصالونات ومشاغل التجميل">
+<meta property="og:description" content="يحجز العملاء من الجوال، ويحصلون على رقم دور، ويتابعون الطابور مباشرة. وأنت تدير يومك من لوحة تحكم واحدة. بالعربية والإنجليزية.">
+<meta property="og:image" content="https://selvaxa.com/og-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="selvaxa: الحجز والطابور المباشر للصالونات ومشاغل التجميل">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>
+    // English lives at / and Arabic at /ar/. On /, send visitors who chose Arabic before (or whose
+    // browser is Arabic, on a first visit) to /ar/. ?lang=ar or ?lang=en in a link picks the page.
+    (function () {
+      try {
+        var onAr = /^\/ar(\/|$)/.test(location.pathname);
+        var q = new URLSearchParams(location.search).get('lang');
+        var saved = localStorage.getItem('selvaxa.lang');
+        var want = onAr ? 'ar' : 'en';
+        if (q === 'ar' || q === 'en') want = q;
+        else if (!onAr && (saved === 'ar' || (!saved && /^ar\b/i.test(navigator.language || '')))) want = 'ar';
+        if (want !== (onAr ? 'ar' : 'en')) location.replace((want === 'ar' ? '/ar/' : '/') + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://selvaxa.com/#org",
+      "name": "selvaxa",
+      "url": "https://selvaxa.com/",
+      "logo": "https://selvaxa.com/logo.png",
+      "email": "info@finbotcloud.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://selvaxa.com/#website",
+      "url": "https://selvaxa.com/",
+      "name": "selvaxa",
+      "inLanguage": [
+        "en",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://selvaxa.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://selvaxa.com/ar/#page",
+      "url": "https://selvaxa.com/ar/",
+      "name": "selvaxa · نظام حجز مواعيد للصالونات ومشاغل التجميل",
+      "description": "نظام حجز مواعيد إلكتروني وطابور مباشر لصالونات التجميل والمشاغل النسائية ومحلات الحلاقة. يحجز العملاء من الجوال ويصلون عند حلول دورهم. بالعربية والإنجليزية.",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://selvaxa.com/#website"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "selvaxa",
+      "url": "https://selvaxa.com/ar/",
+      "description": "نظام حجز مواعيد إلكتروني وطابور مباشر لصالونات التجميل والمشاغل النسائية ومحلات الحلاقة. يحجز العملاء من الجوال ويصلون عند حلول دورهم. بالعربية والإنجليزية.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser, Android, iOS",
+      "inLanguage": [
+        "en",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://selvaxa.com/#org"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "صالونات الشعر ومحلات الحلاقة ومشاغل التجميل النسائية والمنتجعات الصحية والعيادات"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://selvaxa.com/ar/#faq",
+      "url": "https://selvaxa.com/ar/",
+      "inLanguage": "ar",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هو selvaxa ؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "selvaxa نظام حجز مواعيد إلكتروني وطابور مباشر لصالونات الشعر ومحلات الحلاقة ومشاغل التجميل النسائية. يحصل نشاطك على صفحة حجز خاصة، ويحجز العملاء موعدهم من الجوال ويحصلون على رقم دور، وتدير يومك كله من لوحة تحكم واحدة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يناسب المشاغل النسائية وصالونات التجميل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. يمكن للمشغل إضافة المكياج والخيط والعناية بالبشرة وباقات العرائس وغيرها، لكل خدمة مدتها وسعرها. ويحجز selvaxa كل خدمة مع الموظفة المتاحة، ويحافظ الطابور المباشر على هدوء صالة الانتظار."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل ينضم العملاء الحاضرون دون حجز إلى نفس الطابور؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. يضيف الموظف العميل الحضوري بنقرتين، فينضم إلى نفس طابور الحجوزات الإلكترونية، ويُخدم الجميع بعدل وبالترتيب."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يحتاج عملائي إلى تنزيل تطبيق؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا. تفتح صفحة الحجز في متصفح أي جوال، ويمكن للعملاء إضافتها إلى الشاشة الرئيسية لتعمل كتطبيق، دون أي تنزيل من المتجر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يدعم اللغة العربية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. كل الصفحات تعمل بالعربية والإنجليزية، ومن اليمين إلى اليسار للعربية، ويبدّل العميل اللغة بنقرة واحدة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن الحجز من إنستغرام أو واتساب أو خرائط Google؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. شارك رابط الحجز في حسابك على إنستغرام أو على واتساب أو في صفحة نشاطك على خرائط Google، أو أضف زر «احجز الآن» إلى موقعك بسطر واحد من الكود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أبدأ؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "راسلنا على info@finbotcloud.com مع خدماتك وأسعارها وساعات العمل. نجهّز صفحة الحجز لك، عادةً خلال يوم واحد، ونريك طريقة استخدامها."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- The selvaxa mark: four petals that form an X -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<lineargradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f7dba8"></stop><stop offset=".5" stop-color="#e6a85a"></stop><stop offset="1" stop-color="#e2789c"></stop>
+</lineargradient>
+<symbol id="mark" viewbox="0 0 24 24">
+<g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(90 12 12)"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(180 12 12)"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(270 12 12)"></path>
+</g>
+</symbol>
+</defs>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+<header class="nav" id="nav">
+<div class="wrap nav-row">
+<a href="#top" class="brand" aria-label="selvaxa">
+<span class="logo"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<span class="wordmark">selva<span class="grad">x</span>a</span>
+</a>
+<nav class="links" aria-label="Sections">
+<a href="#watch">شاهد الفيديو</a>
+<a href="#industries">لمن هو</a>
+<a href="#how">كيف يعمل</a>
+<a href="#advantages">المزايا</a>
+<a href="#contact">تواصل معنا</a>
+</nav>
+<div class="nav-actions">
+<a class="lang-btn" id="langBtn" href="/" hreflang="en" aria-label="Switch to English"><span lang="en">EN</span></a>
+<a class="btn btn-primary btn-sm" href="mailto:info@finbotcloud.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20selvaxa">راسلنا</a>
+</div>
+</div>
+</header>
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+<div class="hero-copy reveal">
+<span class="kicker"><i class="dot"></i> <span>الحجز والطابور المباشر للصالونات ومشاغل التجميل</span></span>
+<h1>وداعًا لصالات الانتظار المزدحمة. <span class="grad">عملاء يصلون في موعدهم.</span></h1>
+<p class="lead">يمنح <bdi>selvaxa</bdi> صالونك أو مشغلك النسائي أو محل الحلاقة أو المنتجع الصحي صفحة حجز خاصة. يختار العملاء الوقت من هواتفهم، ويحصلون على رقم دور، ويتابعون الطابور مباشرة. وأنت تدير يومك كله من لوحة تحكم واحدة بسيطة.</p>
+<div class="hero-cta">
+<a class="btn btn-primary" href="mailto:info@finbotcloud.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20selvaxa">
+<span>احجز عرضًا تجريبيًا مجانيًا</span>
+<svg class="arrow" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="btn btn-ghost" href="https://demo.selvaxa.com" target="_blank" rel="noopener">شاهد موقعًا نموذجيًا</a>
+</div>
+<ul class="hero-ticks">
+<li>العربية والإنجليزية</li>
+<li>يعمل على أي هاتف</li>
+<li>بدون تطبيق للتنزيل</li>
+</ul>
+</div>
+<!-- Phone mock-up of the customer booking page -->
+<div class="hero-visual reveal" aria-hidden="true">
+<div class="phone">
+<div class="phone-notch"></div>
+<div class="screen">
+<div class="s-head">
+<span class="s-logo"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<div><b>منشأتك</b><small>مفتوح · 10:00 – 22:00</small></div>
+</div>
+<div class="s-card s-serving">
+<div class="s-row"><span class="s-eyebrow">يُخدم الآن</span><span class="s-live"><i></i><span>مباشر</span></span></div>
+<div class="s-token">A-12</div>
+<div class="s-stats"><div><b>3</b><span>قيد الخدمة</span></div><div><b>4</b><span>في الانتظار</span></div></div>
+</div>
+<div class="s-card">
+<div class="s-eyebrow">احجز موعدك</div>
+<div class="s-days"><span class="on">اليوم</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span></div>
+<div class="s-slots">
+<span class="free">4:00</span><span class="few">4:30</span><span class="full">5:00</span>
+<span class="free pick">5:30</span><span class="free">6:00</span><span class="few">6:30</span>
+</div>
+</div>
+</div>
+</div>
+<div class="float f1"><span class="f-ic">🔔</span><div><b>دورك التالي!</b><small>الدور <bdi>A-14</bdi> · 5 دقائق</small></div></div>
+<div class="float f2"><span class="f-ic ok">✓</span><div><b>تم الحجز · 5:30 م</b><small>قص شعر + لحية</small></div></div>
+</div>
+</section>
+<!-- ============ VIDEO TOUR ============ -->
+<section class="section wrap" id="watch">
+<div class="sec-head reveal">
+<span class="eyebrow">شاهده أثناء العمل</span>
+<h2>تعرّف على <bdi>selvaxa</bdi> <span class="grad">في أقل من دقيقتين</span></h2>
+</div>
+<div class="video-card reveal">
+<video id="tour" controls="" playsinline="" preload="none" poster="/media/poster-ar.jpg" aria-label="جولة فيديو في selvaxa" data-lang="ar">
+<source src="/media/selvaxa-ar.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-langs reveal" role="group" aria-label="لغة الفيديو">
+<button type="button" data-video="en" aria-pressed="false">English</button>
+<button type="button" data-video="ar" lang="ar" aria-pressed="true">العربية</button>
+</div>
+</section>
+<!-- ============ INDUSTRIES ============ -->
+<section class="section wrap" id="industries">
+<div class="sec-head reveal">
+<span class="eyebrow">لمن هو</span>
+<h2>مصمم لكل منشأة تخدم الناس <span class="grad">بالمواعيد أو بالدور</span></h2>
+<p>إذا كان عملاؤك ينتظرون كرسيًا أو غرفة أو مدربًا أو معالجًا، فإن <bdi>selvaxa</bdi> يناسبك. الخدمات ومدتها وأسعارها والموظفون وأماكن الخدمة تُضبط كلها بالطريقة التي يعمل بها نشاطك.</p>
+</div>
+<div class="ind-grid">
+<article class="ind reveal"><span class="ind-ic">✂️</span><h3>صالونات الشعر</h3><p>القص والصبغ والتصفيف تُحجز حسب مدة كل خدمة، مع المصفف المتاح.</p></article>
+<article class="ind reveal"><span class="ind-ic">💈</span><h3>محلات الحلاقة</h3><p>حوّل زحمة يوم الجمعة إلى طابور منظم. الحضور المباشر والحجوزات في طابور واحد.</p></article>
+<article class="ind reveal"><span class="ind-ic">💄</span><h3>مشاغل التجميل والعرائس</h3><p>المكياج والخيط والعناية بالبشرة وباقات العرائس، مع عدة خدمات في الزيارة الواحدة.</p></article>
+<article class="ind reveal"><span class="ind-ic">💅</span><h3>استوديوهات الأظافر والرموش</h3><p>الخدمات المتداخلة تتيح لخبيرة واحدة خدمة عميلتين أثناء جفاف الطلاء أو الصبغة.</p></article>
+<article class="ind reveal"><span class="ind-ic">🧖</span><h3>المنتجعات الصحية ومراكز المساج</h3><p>الغرف والمعالجون يُجدولون معًا، فلا تُحجز غرفة العلاج مرتين.</p></article>
+<article class="ind reveal"><span class="ind-ic">🏋️</span><h3>الأندية الرياضية والمدربون الشخصيون</h3><p>جلسات التدريب الشخصي والتقييمات والحصص تُحجز في أوقات فراغ كل مدرب.</p></article>
+<article class="ind reveal"><span class="ind-ic">🧘</span><h3>مراكز العافية واليوغا</h3><p>الجلسات الخاصة والعلاج الطبيعي والعلاجات الشاملة، كلها في تقويم واحد.</p></article>
+<article class="ind reveal"><span class="ind-ic">✨</span><h3>عيادات البشرة والتجميل</h3><p>الاستشارات والعلاجات مع طابور مباشر يحافظ على هدوء صالة الانتظار.</p></article>
+</div>
+</section>
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section wrap" id="how">
+<div class="sec-head reveal">
+<span class="eyebrow">كيف يعمل</span>
+<h2>جاهز للعمل <span class="grad">خلال يوم واحد</span></h2>
+</div>
+<ol class="steps">
+<li class="step reveal">
+<span class="step-n">1</span>
+<h3>نجهّز صفحتك</h3>
+<p>تحصل على عنوانك الخاص، مثل <code dir="ltr">yourbusiness.book.selvaxa.com</code>، مع خدماتك وأسعارك وساعات العمل والموظفين والألوان.</p>
+</li>
+<li class="step reveal">
+<span class="step-n">2</span>
+<h3>يحجز العملاء من هواتفهم</h3>
+<p>شارك الرابط على إنستغرام أو واتساب أو خرائط Google، أو أضف زر <b>احجز الآن</b> إلى موقعك. يختار العميل الوقت ويحصل على رقم دور.</p>
+</li>
+<li class="step reveal">
+<span class="step-n">3</span>
+<h3>تدير يومك من شاشة واحدة</h3>
+<p>شاهد ضغط اليوم، وابدأ خدمة العملاء وأنهِها، وأضف الحضور المباشر، ودع الطابور يتحدّث تلقائيًا على هاتف كل عميل.</p>
+</li>
+</ol>
+</section>
+<!-- ============ ADVANTAGES ============ -->
+<section class="section wrap" id="advantages">
+<div class="sec-head reveal">
+<span class="eyebrow">المزايا</span>
+<h2>لماذا تنتقل المنشآت <span class="grad">إلى selvaxa</span></h2>
+</div>
+<div class="adv-grid">
+<article class="adv adv-wide reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+<h3>طابور مباشر بلا ازدحام</h3>
+<p>يرى كل عميل رقم الدور الحالي وعدد من أمامه، مع تقدير للتأخير يُحسب من مدة كل خدمة وأماكن الخدمة لديك ومن هو متاح. يصل العملاء عند حلول دورهم، لا قبله بساعة.</p>
+<div class="queue-strip" aria-hidden="true">
+<span class="q done">A-09</span><span class="q done">A-10</span><span class="q done">A-11</span><span class="q now">A-12</span><span class="q">A-13</span><span class="q">A-14</span><span class="q">A-15</span>
+</div>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></div>
+<h3>تنبيه «دورك التالي»</h3>
+<p>يمكن للعملاء تلقي تنبيه على الهاتف عند اقتراب دورهم، فيقل عدد من يفوتهم موعدهم.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg></div>
+<h3>الحضور المباشر والحجوزات معًا</h3>
+<p>أضف عميلًا حضوريًا بنقرتين، لينضم بعدل إلى نفس طابور الحجوزات الإلكترونية.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></div>
+<h3>لا حجوزات مكررة</h3>
+<p>تُغلق المواعيد تلقائيًا عند امتلاء الموظفين وأماكن الخدمة، حتى لو ضغط شخصان في اللحظة نفسها.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 8a7 7 0 0 1 14 0M4 15h7M4 19h5"></path><path d="M14 13l4 8M22 13l-4 8M15.5 18h5"></path></svg></div>
+<h3>العربية والإنجليزية</h3>
+<p>كل الصفحات تعمل باللغتين، ومن اليمين إلى اليسار للعربية. يبدّل العميل اللغة بنقرة واحدة.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 22h8M12 18v4M7 9l2.5 2.5L7 14M12 14h4"></path></svg></div>
+<h3>يناسب موقعك الإلكتروني</h3>
+<p>الصق سطرًا واحدًا من الكود لإضافة نافذة <b>احجز الآن</b>، أو استخدم رابط <bdi>selvaxa</bdi> في أي مكان يجدك فيه العملاء.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15v3M12 10v8M17 6v12"></path></svg></div>
+<h3>لوحة تحكم المالك</h3>
+<p>ضغط اليوم والموظفون وأماكن الخدمة والخدمات والأسعار وساعات العمل في مكان واحد. الموظفون يديرون اليوم، والمالك وحده يرى الإعدادات وبيانات العملاء.</p>
+</article>
+<article class="adv reveal">
+<div class="adv-ic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M11 18h2"></path></svg></div>
+<h3>كأنه تطبيق</h3>
+<p>يمكن للعملاء إضافة صفحة الحجز إلى الشاشة الرئيسية لهواتفهم، دون أي تنزيل من المتجر.</p>
+</article>
+</div>
+</section>
+<!-- ============ FAQ ============ -->
+<section class="section wrap" id="faq">
+<div class="sec-head reveal">
+<span class="eyebrow">الأسئلة الشائعة</span>
+<h2>أسئلة أصحاب <span class="grad">الصالونات والمشاغل</span></h2>
+</div>
+<div class="faq reveal">
+<details class="faq-item">
+<summary><span>ما هو <bdi>selvaxa</bdi>؟</span></summary>
+<p><bdi>selvaxa</bdi> نظام حجز مواعيد إلكتروني وطابور مباشر لصالونات الشعر ومحلات الحلاقة ومشاغل التجميل النسائية. يحصل نشاطك على صفحة حجز خاصة، ويحجز العملاء موعدهم من الجوال ويحصلون على رقم دور، وتدير يومك كله من لوحة تحكم واحدة.</p>
+</details>
+<details class="faq-item">
+<summary><span>هل يناسب المشاغل النسائية وصالونات التجميل؟</span></summary>
+<p>نعم. يمكن للمشغل إضافة المكياج والخيط والعناية بالبشرة وباقات العرائس وغيرها، لكل خدمة مدتها وسعرها. ويحجز <bdi>selvaxa</bdi> كل خدمة مع الموظفة المتاحة، ويحافظ الطابور المباشر على هدوء صالة الانتظار.</p>
+</details>
+<details class="faq-item">
+<summary><span>هل ينضم العملاء الحاضرون دون حجز إلى نفس الطابور؟</span></summary>
+<p>نعم. يضيف الموظف العميل الحضوري بنقرتين، فينضم إلى نفس طابور الحجوزات الإلكترونية، ويُخدم الجميع بعدل وبالترتيب.</p>
+</details>
+<details class="faq-item">
+<summary><span>هل يحتاج عملائي إلى تنزيل تطبيق؟</span></summary>
+<p>لا. تفتح صفحة الحجز في متصفح أي جوال، ويمكن للعملاء إضافتها إلى الشاشة الرئيسية لتعمل كتطبيق، دون أي تنزيل من المتجر.</p>
+</details>
+<details class="faq-item">
+<summary><span>هل يدعم اللغة العربية؟</span></summary>
+<p>نعم. كل الصفحات تعمل بالعربية والإنجليزية، ومن اليمين إلى اليسار للعربية، ويبدّل العميل اللغة بنقرة واحدة.</p>
+</details>
+<details class="faq-item">
+<summary><span>هل يمكن الحجز من إنستغرام أو واتساب أو خرائط Google؟</span></summary>
+<p>نعم. شارك رابط الحجز في حسابك على إنستغرام أو على واتساب أو في صفحة نشاطك على خرائط Google، أو أضف زر «احجز الآن» إلى موقعك بسطر واحد من الكود.</p>
+</details>
+<details class="faq-item">
+<summary><span>كيف أبدأ؟</span></summary>
+<p>راسلنا على <span dir="ltr">info@finbotcloud.com</span> مع خدماتك وأسعارها وساعات العمل. نجهّز صفحة الحجز لك، عادةً خلال يوم واحد، ونريك طريقة استخدامها.</p>
+</details>
+</div>
+</section>
+<!-- ============ CONTACT ============ -->
+<section class="section wrap" id="contact">
+<div class="cta reveal">
+<span class="logo logo-lg"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<h2>جاهز لتمنح عملاءك <span class="grad">انتظارًا أفضل؟</span></h2>
+<p>أخبرنا عن نشاطك، وسنريك <bdi>selvaxa</bdi> مُعدًّا له بخدماتك وساعات عملك.</p>
+<a class="btn btn-primary btn-lg" href="mailto:info@finbotcloud.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20selvaxa">
+<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>
+<span dir="ltr">info@finbotcloud.com</span>
+</a>
+<p class="cta-note">لمزيد من المعلومات أو لطلب عرض تجريبي أو معرفة الأسعار، راسلنا في أي وقت.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-row">
+<a href="#top" class="brand" aria-label="selvaxa">
+<span class="logo logo-sm"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<span class="wordmark small">selva<span class="grad">x</span>a</span>
+</a>
+<p>© <span id="year">2026</span> <bdi>selvaxa</bdi> · <a href="mailto:info@finbotcloud.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20selvaxa" dir="ltr">info@finbotcloud.com</a></p>
+<a class="foot-link" href="https://book.selvaxa.com">لديك حساب؟ افتح صفحتك ←</a>
+</div>
+</footer>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Language link: remember the choice and keep the section ----------
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', () => {
+      try { localStorage.setItem('selvaxa.lang', document.documentElement.lang === 'ar' ? 'en' : 'ar'); } catch (e) {}
+      langBtn.href = langBtn.getAttribute('href').split('#')[0] + location.hash;
+    });
+
+    // ---------- Video tour: starts in the page language, buttons switch it ----------
+    const tour = document.getElementById('tour');
+    function setVideo(lang) {
+      document.querySelectorAll('[data-video]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.video === lang)));
+      if (tour.dataset.lang === lang) return;
+      tour.dataset.lang = lang;
+      tour.pause();
+      tour.poster = '/media/poster-' + lang + '.jpg';
+      tour.querySelector('source').src = '/media/selvaxa-' + lang + '.mp4';
+      tour.load();
+    }
+    document.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => setVideo(b.dataset.video)));
+
+    // Nav gets a backdrop once you scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Fade sections in as they come into view
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>

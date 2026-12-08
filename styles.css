@@ -286,6 +286,10 @@ html[lang="ar"] .faq-item p { line-height: 1.85; }
 
 /* ---------- Setup guide page (/setup/) ---------- */
 .links a[aria-current="page"] { color: var(--text); }
+.links a { white-space: nowrap; }
+/* Six links don't fit beside the buttons on mid-size screens: keep the main ones */
+@media (max-width: 1100px) { .links { gap: 20px; } .links .nav-extra { display: none; } }
+@media (max-width: 960px) { .nav-row { gap: 20px; } .links { gap: 16px; } }
 .page-hero { padding: 56px 0 34px; text-align: center; display: grid; justify-items: center; gap: 18px; }
 .page-hero h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 700; line-height: 1.06; letter-spacing: -.035em; max-width: 18ch; }
 .page-hero .lead { margin-inline: auto; }

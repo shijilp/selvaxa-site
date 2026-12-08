@@ -283,3 +283,31 @@ html[dir="rtl"] .f2 { left: auto; right: -10px; }
 html[lang="ar"] .faq-item p { line-height: 1.85; }
 .faq-item p a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 520px) { .faq-item summary { padding: 17px 18px; font-size: 16.5px; } .faq-item p { padding: 0 18px 18px; } }
+
+/* ---------- Setup guide page (/setup/) ---------- */
+.links a[aria-current="page"] { color: var(--text); }
+.page-hero { padding: 56px 0 34px; text-align: center; display: grid; justify-items: center; gap: 18px; }
+.page-hero h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 700; line-height: 1.06; letter-spacing: -.035em; max-width: 18ch; }
+.page-hero .lead { margin-inline: auto; }
+html[lang="ar"] .page-hero h1 { line-height: 1.25; }
+.setup-video { padding-bottom: 30px; }
+.chapters-title { max-width: 980px; margin: 54px auto 16px; font-size: 22px; font-weight: 600; }
+.chapters { max-width: 980px; margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.chapter { width: 100%; height: 100%; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px 14px; padding: 16px 18px;
+  text-align: start; font: inherit; color: var(--text); cursor: pointer; border-radius: 18px;
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); border: 1px solid var(--line); transition: border-color .2s, transform .2s, background .2s; }
+.chapter:hover { border-color: rgba(233, 184, 108, .38); transform: translateY(-2px); }
+.chapter:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.chapter[aria-current="true"] { border-color: var(--gold); background: var(--grad-soft); }
+.ch-n { grid-row: span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  background: var(--grad); color: #1b1208; box-shadow: 0 10px 24px -10px rgba(230, 168, 90, .9); }
+.ch-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.ch-time { flex: none; color: var(--gold-soft); font: 600 14px Outfit, sans-serif; direction: ltr; unicode-bidi: isolate; }
+.ch-desc { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+html[lang="ar"] .ch-desc { line-height: 1.8; }
+@media (max-width: 700px) { .chapters { grid-template-columns: 1fr; } .page-hero { padding: 36px 0 26px; } }
+
+/* "Watch the setup video" link under How it works */
+.how-more { margin-top: 26px; text-align: center; }
+.how-more a { color: var(--gold-soft); font-weight: 600; }
+.how-more a:hover { color: var(--text); }

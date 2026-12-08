@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="ltr">
+<head>
+<!-- Built from setup.html by build.py. Edit setup.html, not this file. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d11">
+<title>How to set up your salon on selvaxa · Setup video guide</title>
+<meta name="description" content="Watch how to set up your salon or beauty parlour on selvaxa, step by step: sign up, business details, opening hours, services, team and sharing your booking page. In English and Arabic.">
+<link rel="canonical" href="https://selvaxa.com/setup/">
+<link rel="alternate" hreflang="en" href="https://selvaxa.com/setup/">
+<link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/setup/">
+<link rel="alternate" hreflang="x-default" href="https://selvaxa.com/setup/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="selvaxa">
+<meta property="og:url" content="https://selvaxa.com/setup/">
+<meta property="og:title" content="Set up your salon on selvaxa in a few minutes">
+<meta property="og:description" content="A step-by-step video: from sign-up to your first booking. English &amp; Arabic.">
+<meta property="og:image" content="https://selvaxa.com/media/setup-poster-en.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="selvaxa owner setup guide">
+<meta property="og:video" content="https://selvaxa.com/media/setup-en.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>
+    // English lives at /setup/ and Arabic at /ar/setup/. Send visitors who chose Arabic before (or whose
+    // browser is Arabic, on a first visit) to the Arabic page. ?lang=ar or ?lang=en in a link picks the page.
+    (function () {
+      try {
+        var path = location.pathname;
+        var onAr = /^\/ar(\/|$)/.test(path);
+        var base = onAr ? (path.replace(/^\/ar/, '') || '/') : path;
+        var q = new URLSearchParams(location.search).get('lang');
+        var saved = localStorage.getItem('selvaxa.lang');
+        var want = onAr ? 'ar' : 'en';
+        if (q === 'ar' || q === 'en') want = q;
+        else if (!onAr && (saved === 'ar' || (!saved && /^ar\b/i.test(navigator.language || '')))) want = 'ar';
+        if (want !== (onAr ? 'ar' : 'en')) location.replace((want === 'ar' ? '/ar' + base : base) + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://selvaxa.com/#org",
+      "name": "selvaxa",
+      "url": "https://selvaxa.com/",
+      "logo": "https://selvaxa.com/logo.png",
+      "email": "info@finbotcloud.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://selvaxa.com/#website",
+      "url": "https://selvaxa.com/",
+      "name": "selvaxa",
+      "inLanguage": [
+        "en",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://selvaxa.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://selvaxa.com/setup/#page",
+      "url": "https://selvaxa.com/setup/",
+      "name": "How to set up your salon on selvaxa · Setup video guide",
+      "description": "Watch how to set up your salon or beauty parlour on selvaxa, step by step: sign up, business details, opening hours, services, team and sharing your booking page. In English and Arabic.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://selvaxa.com/#website"
+      },
+      "primaryImageOfPage": "https://selvaxa.com/media/setup-poster-en.jpg",
+      "video": {
+        "@id": "https://selvaxa.com/setup/#video"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://selvaxa.com/setup/#video",
+      "name": "Set up your salon in a few minutes",
+      "description": "Watch how to set up your salon or beauty parlour on selvaxa, step by step: sign up, business details, opening hours, services, team and sharing your booking page. In English and Arabic.",
+      "inLanguage": "en",
+      "thumbnailUrl": "https://selvaxa.com/media/setup-poster-en.jpg",
+      "contentUrl": "https://selvaxa.com/media/setup-en.mp4",
+      "uploadDate": "2026-12-08",
+      "duration": "PT1M20S",
+      "publisher": {
+        "@id": "https://selvaxa.com/#org"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- The selvaxa mark: four petals that form an X -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<lineargradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f7dba8"></stop><stop offset=".5" stop-color="#e6a85a"></stop><stop offset="1" stop-color="#e2789c"></stop>
+</lineargradient>
+<symbol id="mark" viewbox="0 0 24 24">
+<g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(90 12 12)"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(180 12 12)"></path>
+<path d="M12 10.6C11.6 7.6 9.2 5 5 5c0 4.2 2.6 6.6 5.6 7" transform="rotate(270 12 12)"></path>
+</g>
+</symbol>
+</defs>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+<header class="nav" id="nav">
+<div class="wrap nav-row">
+<a href="/" class="brand" aria-label="selvaxa">
+<span class="logo"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<span class="wordmark">selva<span class="grad">x</span>a</span>
+</a>
+<nav class="links" aria-label="Sections">
+<a href="/#watch">Watch</a>
+<a href="/#how">How it works</a>
+<a href="/setup/" aria-current="page">Setup guide</a>
+<a href="/#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<a class="lang-btn" id="langBtn" href="/ar/setup/" hreflang="ar" aria-label="التبديل إلى العربية"><span lang="ar">عربي</span></a>
+<a class="btn btn-ghost btn-sm nav-login" href="https://book.selvaxa.com/login">Log in</a>
+<a class="btn btn-primary btn-sm" href="https://book.selvaxa.com/signup">Start free</a>
+</div>
+</div>
+</header>
+<main id="top">
+<!-- ============ HERO + VIDEO ============ -->
+<section class="page-hero wrap">
+<span class="kicker reveal"><i class="dot"></i> <span>Owner setup guide</span></span>
+<h1 class="reveal">Set up your salon <span class="grad">in a few minutes</span></h1>
+<p class="lead reveal">Watch the whole way from sign-up to your first booking: business details, opening hours, services, your team, and sharing
+        your booking page with customers. Tap any step to jump to it.</p>
+</section>
+<section class="wrap setup-video" id="watch">
+<div class="video-card reveal">
+<video id="tour" controls="" playsinline="" preload="metadata" poster="/media/setup-poster-en.jpg" aria-label="selvaxa setup video" data-lang="en">
+<source src="/media/setup-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-langs reveal" role="group" aria-label="Video language">
+<button type="button" data-video="en" aria-pressed="true">English</button>
+<button type="button" data-video="ar" lang="ar" aria-pressed="false">العربية</button>
+</div>
+<h2 class="chapters-title reveal">Steps in the video</h2>
+<ol class="chapters reveal">
+<li><button type="button" class="chapter" data-t-en="8" data-t-ar="10">
+<span class="ch-n">1</span>
+<span class="ch-title"><span>Create your salon</span><span class="ch-time">0:08</span></span>
+<span class="ch-desc">Enter your salon's name, pick your booking address, then confirm your email.</span>
+</button></li>
+<li><button type="button" class="chapter" data-t-en="21" data-t-ar="24">
+<span class="ch-n">2</span>
+<span class="ch-title"><span>Business details</span><span class="ch-time">0:21</span></span>
+<span class="ch-desc">Time zone, how long each booking slot is, and how many days ahead customers can book.</span>
+</button></li>
+<li><button type="button" class="chapter" data-t-en="35" data-t-ar="36">
+<span class="ch-n">3</span>
+<span class="ch-title"><span>Opening hours</span><span class="ch-time">0:35</span></span>
+<span class="ch-desc">Hours for each day, breaks, and holidays like Eid.</span>
+</button></li>
+<li><button type="button" class="chapter" data-t-en="44" data-t-ar="46">
+<span class="ch-n">4</span>
+<span class="ch-title"><span>Services</span><span class="ch-time">0:44</span></span>
+<span class="ch-desc">What you offer, how long each takes and the price, translated for you.</span>
+</button></li>
+<li><button type="button" class="chapter" data-t-en="53" data-t-ar="56">
+<span class="ch-n">5</span>
+<span class="ch-title"><span>Team</span><span class="ch-time">0:53</span></span>
+<span class="ch-desc">Staff, stations and days off, with a login for each staff member.</span>
+</button></li>
+<li><button type="button" class="chapter" data-t-en="63" data-t-ar="66">
+<span class="ch-n">6</span>
+<span class="ch-title"><span>Look and share</span><span class="ch-time">1:03</span></span>
+<span class="ch-desc">Your colour and logo, then share your page by QR code, WhatsApp or link.</span>
+</button></li>
+<li><button type="button" class="chapter" data-t-en="71" data-t-ar="74">
+<span class="ch-n">7</span>
+<span class="ch-title"><span>Your first booking</span><span class="ch-time">1:11</span></span>
+<span class="ch-desc">New bookings appear on your dashboard with an alert.</span>
+</button></li>
+</ol>
+</section>
+<!-- ============ CONTACT ============ -->
+<section class="section wrap" id="contact">
+<div class="cta reveal">
+<span class="logo logo-lg"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<h2>Ready to set up <span class="grad">yours?</span></h2>
+<p>Start free now and follow the same steps. Or send us your services, prices and opening hours, and we set your page up for you, usually within a day.</p>
+<a class="btn btn-primary btn-lg" href="https://book.selvaxa.com/signup">
+<span>Start free</span>
+<svg class="arrow" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="btn btn-ghost btn-lg" href="mailto:info@finbotcloud.com?subject=selvaxa%20setup%20help">
+<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>
+<span dir="ltr">info@finbotcloud.com</span>
+</a>
+<p class="cta-note">Stuck on a step? Email us any time.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-row">
+<a href="/" class="brand" aria-label="selvaxa">
+<span class="logo logo-sm"><svg><use href="#mark" stroke="url(#markGrad)"></use></svg></span>
+<span class="wordmark small">selva<span class="grad">x</span>a</span>
+</a>
+<p>© <span id="year">2026</span> <bdi>selvaxa</bdi> · <a href="mailto:info@finbotcloud.com?subject=selvaxa%20enquiry" dir="ltr">info@finbotcloud.com</a></p>
+<a class="foot-link" href="https://book.selvaxa.com">Already a customer? Open your page →</a>
+</div>
+</footer>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Language link: remember the choice ----------
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', () => {
+      try { localStorage.setItem('selvaxa.lang', document.documentElement.lang === 'ar' ? 'en' : 'ar'); } catch (e) {}
+    });
+
+    // ---------- Setup video: starts in the page language, buttons switch it ----------
+    const tour = document.getElementById('tour');
+    const chapters = [...document.querySelectorAll('.chapter')];
+    const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const startOf = (ch) => Number(ch.dataset['t' + (tour.dataset.lang === 'ar' ? 'Ar' : 'En')]);
+
+    // Each chapter's time label follows the video's language (the two videos have different timings)
+    function labelChapters() {
+      chapters.forEach((ch) => { ch.querySelector('.ch-time').textContent = clock(startOf(ch)); });
+    }
+
+    function markChapter() {
+      const t = tour.currentTime;
+      let current = null;
+      if (t > 0) chapters.forEach((ch) => { if (t >= startOf(ch) - 0.25) current = ch; });
+      chapters.forEach((ch) => ch.setAttribute('aria-current', String(ch === current)));
+    }
+
+    function setVideo(lang) {
+      document.querySelectorAll('[data-video]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.video === lang)));
+      if (tour.dataset.lang === lang) return;
+      tour.dataset.lang = lang;
+      tour.pause();
+      tour.poster = '/media/setup-poster-' + lang + '.jpg';
+      tour.querySelector('source').src = '/media/setup-' + lang + '.mp4';
+      tour.load();
+      labelChapters();
+      markChapter();
+    }
+    document.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => setVideo(b.dataset.video)));
+
+    // Tapping a step jumps the video there and plays it
+    chapters.forEach((ch) => ch.addEventListener('click', () => {
+      const go = () => { tour.currentTime = startOf(ch); tour.play().catch(() => {}); markChapter(); };
+      if (tour.readyState >= 1) go(); else { tour.addEventListener('loadedmetadata', go, { once: true }); tour.load(); }
+      tour.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    tour.addEventListener('timeupdate', markChapter);
+    tour.addEventListener('seeked', markChapter);
+
+    // Nav gets a backdrop once you scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Fade sections in as they come into view
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>

@@ -2,16 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://selvaxa.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://selvaxa.com/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://selvaxa.com/"/>
   </url>
   <url>
     <loc>https://selvaxa.com/ar/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://selvaxa.com/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://selvaxa.com/"/>
+  </url>
+  <url>
+    <loc>https://selvaxa.com/setup/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://selvaxa.com/setup/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://selvaxa.com/setup/"/>
+  </url>
+  <url>
+    <loc>https://selvaxa.com/ar/setup/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://selvaxa.com/setup/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://selvaxa.com/ar/setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://selvaxa.com/setup/"/>
   </url>
 </urlset>

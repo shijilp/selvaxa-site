@@ -52,7 +52,7 @@ The **عربي | EN** link in the top bar goes to the other page and remembers t
 | `styles.css` | The app's "Gold noir" glass look |
 | `favicon.svg`, `logo.png` | The four-petal X mark (logo.png is the app icon, used in structured data) |
 | `og-en.png`, `og-ar.png` | Link preview images |
-| `media/` | The explainer video (`selvaxa-*.mp4`) and the owner setup video (`setup-*.mp4`), in English and Arabic, each with a poster image |
+| `media/` | The explainer video (`selvaxa-*.mp4`), the owner setup video (`setup-*.mp4`) and the vertical WhatsApp booking video (`whatsapp-*.mp4`, shown in the homepage's WhatsApp section), in English and Arabic, each with a poster image |
 | `robots.txt`, `sitemap.xml` | For search engines |
 
 To publish, copy everything except `page.html`, `setup.html` and `build.py` into the

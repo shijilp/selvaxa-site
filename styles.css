@@ -287,9 +287,9 @@ html[lang="ar"] .faq-item p { line-height: 1.85; }
 /* ---------- Setup guide page (/setup/) ---------- */
 .links a[aria-current="page"] { color: var(--text); }
 .links a { white-space: nowrap; }
-/* Six links don't fit beside the buttons on mid-size screens: keep the main ones */
-@media (max-width: 1100px) { .links { gap: 20px; } .links .nav-extra { display: none; } }
-@media (max-width: 960px) { .nav-row { gap: 20px; } .links { gap: 16px; } }
+/* Seven links don't fit beside the buttons on mid-size screens: keep the main ones, and below 960px show none */
+@media (max-width: 1180px) { .links { gap: 20px; } .links .nav-extra { display: none; } }
+@media (max-width: 960px) { .links { display: none; } .nav-actions { margin-inline-start: auto; } }
 .page-hero { padding: 56px 0 34px; text-align: center; display: grid; justify-items: center; gap: 18px; }
 .page-hero h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 700; line-height: 1.06; letter-spacing: -.035em; max-width: 18ch; }
 .page-hero .lead { margin-inline: auto; }
@@ -315,3 +315,30 @@ html[lang="ar"] .ch-desc { line-height: 1.8; }
 .how-more { margin-top: 26px; text-align: center; }
 .how-more a { color: var(--gold-soft); font-weight: 600; }
 .how-more a:hover { color: var(--text); }
+
+/* ---------- WhatsApp booking section ---------- */
+.wa-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+.wa-copy { display: grid; justify-items: start; gap: 18px; }
+.wa-copy h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; letter-spacing: -.03em; }
+.wa-eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.wa-badge { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: #25d366;
+  box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .8); }
+.wa-badge svg { width: 18px; height: 18px; }
+.wa-lead { color: var(--muted); font-size: 18px; max-width: 54ch; }
+.wa-list { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 12px; }
+.wa-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
+.wa-tick { flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center;
+  color: #25d366; background: rgba(37, 211, 102, .12); border: 1px solid rgba(37, 211, 102, .3); }
+.wa-tick svg { width: 14px; height: 14px; }
+.wa-media { display: grid; justify-items: center; }
+.wa-video { width: min(330px, 100%); padding: 10px; border-radius: 34px;
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); border: 1px solid var(--line-2);
+  box-shadow: var(--shadow), 0 40px 120px -60px rgba(37, 211, 102, .45); }
+.wa-video video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 26px; background: #000; object-fit: cover; }
+html[lang="ar"] .wa-lead, html[lang="ar"] .wa-list li { line-height: 1.8; }
+@media (max-width: 900px) {
+  .wa-grid { grid-template-columns: 1fr; gap: 36px; }
+  .wa-copy { justify-items: center; text-align: center; }
+  .wa-list { text-align: start; }
+}
+@media (max-width: 520px) { .wa-copy .btn { width: 100%; } .wa-video { padding: 7px; border-radius: 28px; } .wa-video video { border-radius: 22px; } }

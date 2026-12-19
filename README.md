@@ -2,7 +2,7 @@
 
 The marketing home page for selvaxa: what it does, which businesses it suits (aimed first at
 salons and beauty parlours), its advantages, a video tour, an FAQ and a contact email
-(info@finbotcloud.com). English at `https://selvaxa.com/`, Arabic at `https://selvaxa.com/ar/`.
+(info@falcontreedigital.com). English at `https://selvaxa.com/`, Arabic at `https://selvaxa.com/ar/`.
 
 A second page, the **setup guide**, shows the owner setup video (sign-up to the first booking) with
 an English/Arabic switch and a list of steps that jump the video to each one. English at
